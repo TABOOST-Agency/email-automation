@@ -174,9 +174,9 @@ Real production incidents, kept so the next agent does not repeat them: `docs/IN
 
 ## Session End Protocol
 
-At the end of EVERY session — before your final message — write a session note to the Obsidian vault using the `obsidian-vault` MCP tool (`write_file`).
+At the end of EVERY session — before your final message — write a session note to the Obsidian vault with the Write tool (create the folder if it is missing).
 
-**File path:** `C:\Users\Admin\clawdbot-vault\Projects\email-automation\Sessions\YYYY-MM-DD-[topic].md`
+**File path:** `~/Obsidian/Obsidian/Projects/email-automation/Sessions/YYYY-MM-DD-[topic].md` (on the old Windows machine it was `C:\Users\Admin\clawdbot-vault\...`)
 
 **Template:**
 ```
