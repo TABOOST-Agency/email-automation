@@ -184,9 +184,13 @@ def check_pipeline_stall(db: Session) -> dict:
     paused_talents: list[tuple[str, float]] = []
     try:
         from backend.services.guardian import _get_state
+        from backend.services.inbox_setup import off_keys
+        switched_off = off_keys()
         for key, profile in get_settings().talent_profiles.items():
             if not profile.paused:
                 continue
+            if key.lower() in switched_off:
+                continue  # off on purpose (Inbox Setup), not a stuck guardian pause
             ts = _get_state(db, f"guardian_pause_sent_at_{key}")
             if not ts:
                 continue

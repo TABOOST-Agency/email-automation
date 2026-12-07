@@ -8,6 +8,9 @@ sheets/sop.md Part 0. Two states the rest of the system needs to know about:
                  trip the stall alarm or ask anyone to reconnect. Released talents'
                  mail still reaches talent-mgmt@ through single_inbox.alias_map.
 
+  off            Automation is switched off on purpose (Colin's list 2026-12-07; SOP
+                 says Paused: yes). Never a "talent paused" stall alarm.
+
   needs_connect  The talent should have their own connected account but it does not
                  exist or is not connected yet. Shown as a reminder only, never an alarm.
 """
@@ -28,6 +31,11 @@ def _norm(value: str | None) -> str:
 def retired_keys(settings=None) -> set[str]:
     """Lower-cased talent keys whose own Gmail account is retired on purpose."""
     return {_norm(k) for k in (_cfg(settings).get("retired") or []) if _norm(k)}
+
+
+def off_keys(settings=None) -> set[str]:
+    """Lower-cased talent keys whose automation is switched off on purpose."""
+    return {_norm(k) for k in (_cfg(settings).get("off") or []) if _norm(k)}
 
 
 def no_reconnect_keys(settings=None) -> set[str]:

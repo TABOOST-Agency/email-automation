@@ -164,6 +164,17 @@
       "Sam",
       "Trin"
     ],
+    "off": [
+      "Anastasiya",
+      "Audur",
+      "Brittanie",
+      "Grayson",
+      "Hana",
+      "Kylika",
+      "Mahogany",
+      "Skyler",
+      "Sylvia"
+    ],
     "needs_connect": {
       "Lizz": "lizz@ account still to be created and connected. Marco removed lizz@ from the talent-mgmt@ routing map (SOP 2026-12-07).",
       "BKuhl": "bkuhl@ own inbox still to be created and connected. Marco took bkuhl@ off the talent-mgmt@ map (2026-12-07), like Lizz."

@@ -131,3 +131,27 @@ def test_paused_own_inbox_is_not_polled():
     keys = poller._talent_profile_map(get_settings())
     assert "brittanie" not in keys and "skyler" not in keys
     assert {k.lower() for k in ON_AUTO | ROSTER} <= set(keys)
+
+
+def test_switched_off_talent_does_not_trip_paused_alarm(db_session):
+    """Anastasiya has an old guardian pause timestamp; now she is off on purpose (Paused: yes).
+    That must not stall the pipeline. A paused talent NOT on the off list still alarms."""
+    from datetime import timedelta
+    from unittest.mock import patch
+    from backend.core.config import get_settings
+    from backend.services import stall_alarm
+
+    old = (datetime.utcnow() - timedelta(days=100)).isoformat()
+    states = {"guardian_pause_sent_at_Anastasiya": old, "guardian_pause_sent_at_Alana": old}
+    profiles = dict(get_settings().talent_profiles)
+    profiles["Alana"] = profiles["Alana"].model_copy(update={"paused": True}) if hasattr(profiles["Alana"], "model_copy") else profiles["Alana"]
+    if not profiles["Alana"].paused:
+        import dataclasses
+        profiles["Alana"] = dataclasses.replace(profiles["Alana"], paused=True)
+    settings = get_settings()
+    with patch("backend.services.guardian._get_state", side_effect=lambda db, k: states.get(k)), \
+         patch.object(type(settings), "talent_profiles", new=profiles, create=True):
+        result = stall_alarm.check_pipeline_stall(db_session)
+    keys = {p["talent_key"] for p in result.get("paused_talents", [])}
+    assert "Anastasiya" not in keys
+    assert "Alana" in keys
