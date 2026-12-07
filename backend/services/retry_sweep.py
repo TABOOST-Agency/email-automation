@@ -113,13 +113,15 @@ def sweep_stranded_retries(db: Session, batch: int = DEFAULT_BATCH, now: datetim
     profiles = {k.lower(): p for k, p in settings.talent_profiles.items()}
     draft_mode = settings.app_config.get("reply", {}).get("draft_mode", True)
     services: dict[str, tuple] = {}
+    from backend.services.inbox_setup import manual_keys
+    manual = manual_keys(settings)  # Talent Access: handled by hand, never re-drafted
 
     for message_id, talent_key, retry_count in rows:
         summary["examined"] += 1
         exhausted = (retry_count or 0) >= max_retries
         try:
             profile = profiles.get((talent_key or "").lower())
-            if not ai_on or profile is None or profile.paused:
+            if not ai_on or profile is None or profile.paused or (talent_key or "").lower() in manual:
                 # Cannot triage right now. An exhausted row would only be re-parked
                 # forever, so give it a human; otherwise leave it for a later sweep.
                 if exhausted:

@@ -74,8 +74,12 @@ def _dead_tokens(db: Session) -> tuple[list[str], list[dict]]:
         return [], []
     # Inbox Setup 2026-12-07: a retired account (released / removed talent) or a
     # Talent Access talent handled by hand is dead on purpose — never an alarm.
-    from backend.services.inbox_setup import no_reconnect_keys
-    skip = no_reconnect_keys()
+    try:
+        from backend.services.inbox_setup import no_reconnect_keys
+        skip = no_reconnect_keys()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("stall_alarm: inbox_setup read failed: %s", exc)
+        skip = set()
     rows = [t for t in rows if (t.talent_key or "").lower() not in skip]
     details = [
         {

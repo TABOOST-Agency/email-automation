@@ -433,6 +433,9 @@ def _run_draft_queue_inner(batch_size: int = 60):
                 return
             if talent_cfg.get("paused"):
                 return
+            from backend.services.inbox_setup import manual_keys
+            if _tk.lower() in manual_keys():  # Talent Access: handled by hand
+                return
             if _tk not in token_cache:
                 return
             _tn = talent_cfg.get("full_name", _tk)

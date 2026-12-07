@@ -259,7 +259,7 @@ def test_released_talents_route_through_the_alias_map():
     alias_map = cfg["single_inbox"]["alias_map"]
     for alias, key in (("katrina@taboost.me", "Katrina"), ("trinity@taboost.me", "Trin"),
                        ("colleen@taboost.me", "Colleen"), ("audur@taboost.me", "Audur"),
-                       ("kylika@taboost.me", "Kylika")):
+                       ("kylika@taboost.me", "Kylika"), ("samjones@taboost.me", "Sam")):
         assert alias_map.get(alias) == key
     for alias in cfg["inbox_setup"]["manual_aliases"]:
         assert alias not in alias_map

@@ -571,11 +571,15 @@ def _process_shared_inbox_message(
             return {"summary": summary}
 
         # SOP v16 Rule 12 — resolve talent from original recipient header
-        to_address = gmail_svc.get_to_address(detail, alias_map)
-        talent_key = _resolve_talent_from_to(to_address, alias_map)
-        if talent_key is None:
-            # Inbox Setup 2026-12-07: Talent Access aliases are handled by hand.
-            talent_key = manual_aliases().get((to_address or "").lower().strip())
+        # Inbox Setup 2026-12-07: a Talent Access alias anywhere in the headers (To,
+        # Cc, Bcc, ...) wins, so their mail is never drafted for another talent.
+        manual_map = manual_aliases()
+        manual_to = gmail_svc.get_to_address(detail, manual_map) if manual_map else None
+        if manual_to and manual_to in manual_map:
+            to_address, talent_key = manual_to, manual_map[manual_to]
+        else:
+            to_address = gmail_svc.get_to_address(detail, alias_map)
+            talent_key = _resolve_talent_from_to(to_address, alias_map)
         thread_id = detail.get("thread_id", "")
 
         if talent_key is None and thread_id:

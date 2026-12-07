@@ -131,13 +131,13 @@ def test_unlisted_talent_gets_no_reply_to():
 
 
 INDIVIDUAL_AUTO_SEND_TALENTS = {
-    "Sam": "samjones@taboost.me",
     "Brittanie": "bestiebriitt@taboost.me",
 }
 
 
 def test_individual_auto_send_talents_have_no_reply_to_group():
-    """Sam and Brittanie run their own connected Gmail with individual auto-send —
+    """(Sam moved to the partnerships@ roster group, Marco 2026-12-07.)
+    Brittanie runs their own connected Gmail with individual auto-send —
     they are not on the talent-mgmt/partnerships shared inboxes and must never be
     added to a Part 3 group. Guards against a future roster edit silently folding
     them into shared routing, which would put a Reply-To header on mail that

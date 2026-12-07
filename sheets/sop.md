@@ -21,10 +21,12 @@ get the talent's Approved Response below (the "view our full TABOOST Creator Ros
 - Katrina / katrina@taboost.me
 - Trinity / trinity@taboost.me
 - Colleen / colleen@taboost.me
-- Audur / audur@taboost.me (to confirm with Marco)
-- Kylika / kylika@taboost.me (to confirm with Marco)
-
-Removed: Sam / samjones@taboost.me (to confirm with Marco).
+- Audur / audur@taboost.me
+- Kylika / kylika@taboost.me
+- Sam Jones / samjones@taboost.me
+- Mahogany / mahogany@taboost.me
+- Anastasiya / anastasiya@taboost.me
+All of these are aliases on talent-mgmt@ with Reply-To: partnerships@taboost.me (Marco, 2026-12-07).
 
 Admins own every human-review email for their group after the automation handles the inbound message.
 
@@ -352,6 +354,7 @@ Use Reply-To: partnerships@taboost.me for the following talent inboxes:
 - Trinity / trinity@taboost.me
 - Mahogany / mahogany@taboost.me
 - Anastasiya / anastasiya@taboost.me
+- Sam Jones / samjones@taboost.me
 
 If a talent or inbox is not listed here, leave Reply-To blank/default.
 
@@ -776,14 +779,12 @@ Paused: no
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
-Thank you so much for reaching out about a potential partnership with Sam!! I’m happy to share her rates below:
-     **1 TikTok** [sam_joness_](https://www.tiktok.com/@sam_joness_) - $900
-     **1 Instagram** [Reel](https://www.instagram.com/its_samjones_) - $600
-     **1 UGC Video** - $1,500 (usage to be negotiated)
+Thanks for reaching out about working with Sam!
 
-Sam's pricing reflects her high-quality, conversion-focused content and consistent performance for brands. Last month on TikTok Shop her GMV was over **$200k!**
+You can view our full [TABOOST Creator Roster](https://talent.taboost.me) to explore additional talent.
 
-Please let us know **what type of collab you're looking for** in your offer + if you have any questions moving forward. We’d love to explore working together!
+Please let me know if there are any additional creators you'd like to explore, and I'd be happy to provide their specific rates.
+Looking forward to hearing your thoughts!
 Scenario C: Personal Email Forward
 Personal Emails:
 
@@ -823,4 +824,4 @@ You can view our full [TABOOST Creator Roster](https://talent.taboost.me) to exp
 Please let me know if there are any additional creators you'd like to explore, and I'd be happy to provide their specific rates.
 Looking forward to hearing your thoughts!
 Scenario C: Personal Email Forward
-Personal Email:
+Personal Emails:
