@@ -1,4 +1,34 @@
 Talent Email AI Guidelines
+Part 0 — Inbox Setup (2026-12-07, temporary; overrides the rest of this SOP until Marco's new SOP)
+
+Talent Select — Inbox Handling: Normal. Mail stays in each talent's own account. Admin: Beth.
+- Sylvia / sylvia@taboost.me (not connected yet)
+- Brittanie / bestiebriitt@taboost.me
+- Lizz / lizz@taboost.me (own account still to be created; removed from the talent-mgmt@ map per Marco)
+
+Talent Partner — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me. Admin: Abby.
+- Brittany Kuhl, Alana, Stephanie, Wesley, Lindsay, Jocelyn
+
+Talent Access — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me and get the talent's normal Approved Response (Marco's SOP, 2026-12-07). Admin: Marco.
+- Angela, Jenn, Allee, Hana, Grayson
+
+Roster Submissions — Inbox Handling: Normal. partnerships@taboost.me (alias of talent-mgmt@), sent by the online form or roster. Admin: Abby.
+
+Released, roster reply — Inbox Handling: Normal. Their old addresses route to talent-mgmt@taboost.me and
+get the talent's Approved Response below (the "view our full TABOOST Creator Roster" message).
+"Roster reply" means exactly that: the normal flow, with the roster message as the approved response.
+- Katrina / katrina@taboost.me
+- Trinity / trinity@taboost.me
+- Colleen / colleen@taboost.me
+- Audur / audur@taboost.me
+- Kylika / kylika@taboost.me
+- Sam Jones / samjones@taboost.me
+- Mahogany / mahogany@taboost.me
+- Anastasiya / anastasiya@taboost.me
+All of these are aliases on talent-mgmt@ with Reply-To: partnerships@taboost.me (Marco, 2026-12-07).
+
+Admins own every human-review email for their group after the automation handles the inbound message.
+
 Part 1 — Global Workflow Rules
 
 1. Workflow Eligibility
@@ -303,30 +333,28 @@ Part 3 — Reply-To Routing List
 
 Use Reply-To: talent-mgmt@taboost.me for the following talent inboxes:
 
-- Allee / allee@taboost.me
-- Lizz / lizz@taboost.me
-- Angela / angela@taboost.me
 - Alana / alana@taboost.me
 - Stephanie / stephanie@taboost.me
 - Jocelyn / jocelyn@taboost.me
-- Hana / hana@taboost.me
 - Wesley / wesley@taboost.me
 - Lindsay / lindsay@taboost.me
 - BKuhl / bkuhl@taboost.me
-
-(TEMP placements as of 2026-09-18, pending a permanent routing decision — do not
-treat as settled the way the names above are)
+- Allee / allee@taboost.me
+- Angela / angela@taboost.me
+- Hana / hana@taboost.me
 - Jenn / jenn@taboost.me
 - Grayson / grayson@taboost.me
 
 Use Reply-To: partnerships@taboost.me for the following talent inboxes:
 
 - Katrina / katrina@taboost.me
+- Colleen / colleen@taboost.me
 - Kylika / kylika@taboost.me
 - Audur / audur@taboost.me
 - Trinity / trinity@taboost.me
 - Mahogany / mahogany@taboost.me
 - Anastasiya / anastasiya@taboost.me
+- Sam Jones / samjones@taboost.me
 
 If a talent or inbox is not listed here, leave Reply-To blank/default.
 
@@ -751,14 +779,12 @@ Paused: no
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
-Thank you so much for reaching out about a potential partnership with Sam!! I’m happy to share her rates below:
-     **1 TikTok** [sam_joness_](https://www.tiktok.com/@sam_joness_) - $900
-     **1 Instagram** [Reel](https://www.instagram.com/its_samjones_) - $600
-     **1 UGC Video** - $1,500 (usage to be negotiated)
+Thanks for reaching out about working with Sam Jones!
 
-Sam's pricing reflects her high-quality, conversion-focused content and consistent performance for brands. Last month on TikTok Shop her GMV was over **$200k!**
+You can view our full [TABOOST Creator Roster](https://talent.taboost.me) to explore additional talent.
 
-Please let us know **what type of collab you're looking for** in your offer + if you have any questions moving forward. We’d love to explore working together!
+Please let me know if there are any additional creators you'd like to explore, and I'd be happy to provide their specific rates.
+Looking forward to hearing your thoughts!
 Scenario C: Personal Email Forward
 Personal Emails:
 
@@ -774,6 +800,24 @@ Paused: no
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
 Thanks for reaching out about working with Trinity!
+
+You can view our full [TABOOST Creator Roster](https://talent.taboost.me) to explore additional talent.
+
+Please let me know if there are any additional creators you'd like to explore, and I'd be happy to provide their specific rates.
+Looking forward to hearing your thoughts!
+Scenario C: Personal Email Forward
+Personal Emails:
+Talent: Colleen
+Key: Colleen
+Manager: Chenni Li <chenni@taboost.me>
+Gmail: Gmail - Colleen
+Min Rate: $300 per video
+Auto Send: yes
+Paused: no
+
+Scenario A: Initial Inbound (Default Response)
+Approved Response:
+Thanks for reaching out about working with Colleen!
 
 You can view our full [TABOOST Creator Roster](https://talent.taboost.me) to explore additional talent.
 

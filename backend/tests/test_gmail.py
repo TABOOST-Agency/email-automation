@@ -662,7 +662,7 @@ def _shared_inbox_token():
 def test_draft_reply_to_follows_the_talent_not_the_receiving_mailbox(
     mock_build, mock_creds, mock_refresh
 ):
-    """Allee is polled through talent-mgmt@taboost.me, which is itself in no
+    """Alana is polled through talent-mgmt@taboost.me, which is itself in no
     group — so resolving from the token alone produced no Reply-To. Part 3 keys
     on the talent's own alias, which is what the header must follow."""
     from backend.services.gmail import create_gmail_draft
@@ -679,7 +679,7 @@ def test_draft_reply_to_follows_the_talent_not_the_receiving_mailbox(
         reply_to="brand@example.com",
         subject="Collab",
         body="Rates below",
-        talent_key="Allee",
+        talent_key="Alana",
     )
 
     body_arg = fake_svc.users().drafts().create.call_args.kwargs["body"]

@@ -115,7 +115,6 @@
   "reply_to_routing": {
     "_comment": "SOP v16 Part 3 — Reply-To Routing List. Sets the Reply-To HEADER on drafts/replies. Header-only routing: never added to the email body, never mentioned in the draft, From address unchanged. Matching is on the TALENT INBOX (the alias the brand emailed, per single_inbox.alias_map — NOT the receiving account, since 13 talents now share talent-mgmt@taboost.me), never on the sender. A talent in no group gets no Reply-To, per Part 3's closing line.",
     "_deviation_from_sop": "V-16d retires the creator-mgmt@taboost.me group: Mahogany and Anastasiya move to partnerships@, and Jenn / Grayson / BKuhl move to talent-mgmt@. That closes the gap where those five sent with no Reply-To at all because their group pointed at a dead mailbox. No deviation remains.",
-    "_temp_placements": "As of 2026-09-18, Jenn and Grayson's spot in talent-mgmt@ is TEMPORARY pending a permanent routing decision — unlike Allee/Lizz/Angela/Alana/Stephanie/Jocelyn/Hana/Wesley/BKuhl/Lindsay, which are permanent. Sam and Brittanie are connected with individual auto-send and must never appear in a group (see test_individual_auto_send_talents_have_no_reply_to_group). Sylvia and Colleen are not yet Gmail-connected and have no entry anywhere in this config or sop.md.",
     "groups": {
       "talent-mgmt@taboost.me": [
         "alana@taboost.me",
@@ -127,22 +126,23 @@
         "jenn@taboost.me",
         "jocelyn@taboost.me",
         "lindsay@taboost.me",
-        "lizz@taboost.me",
         "stephanie@taboost.me",
         "wesley@taboost.me"
       ],
       "partnerships@taboost.me": [
         "anastasiya@taboost.me",
         "audur@taboost.me",
+        "colleen@taboost.me",
         "katrina@taboost.me",
         "kylika@taboost.me",
         "mahogany@taboost.me",
+        "samjones@taboost.me",
         "trinity@taboost.me"
       ]
     }
   },
   "single_inbox": {
-    "_comment": "SOP v16 consolidated inbox routing. These 15 talent aliases route to talent-mgmt@taboost.me. The automation identifies the correct talent from the original recipient header (Delivered-To / X-Original-To / Envelope-To / To), NOT from which Gmail account received the email. The four Partnerships talents are deliberately absent — they poll their own accounts, see reply_to_routing.",
+    "_comment": "Inbox Setup 2026-12-07 (see inbox_setup). These aliases route to talent-mgmt@taboost.me: Talent Partner (BKuhl, Alana, Stephanie, Wesley, Lindsay, Jocelyn), Talent Access (Angela, Jenn, Allee, Hana, Grayson), and the 'Released, roster reply' group (Katrina, Trinity, Colleen, Audur, Kylika, Sam), plus Mahogany and Anastasiya, who get their SOP roster reply. The talent is identified from the original recipient header (Delivered-To / X-Original-To / Envelope-To / To), NOT from which Gmail account received the email.",
     "inbox_email": "talent-mgmt@taboost.me",
     "_alias_map_comment": "alias email → talent_key. Each value MUST match a 'Key:' in sheets/sop.md exactly; main.py warns at startup if one does not.",
     "alias_map": {
@@ -150,16 +150,37 @@
       "allee@taboost.me": "Allee",
       "anastasiya@taboost.me": "Anastasiya",
       "angela@taboost.me": "Angela",
+      "audur@taboost.me": "Audur",
       "bkuhl@taboost.me": "BKuhl",
+      "colleen@taboost.me": "Colleen",
       "grayson@taboost.me": "Grayson",
       "hana@taboost.me": "Hana",
       "jenn@taboost.me": "Jenn",
       "jocelyn@taboost.me": "Jocelyn",
+      "katrina@taboost.me": "Katrina",
+      "kylika@taboost.me": "Kylika",
       "lindsay@taboost.me": "Lindsay",
-      "lizz@taboost.me": "Lizz",
       "mahogany@taboost.me": "Mahogany",
+      "samjones@taboost.me": "Sam",
       "stephanie@taboost.me": "Stephanie",
+      "trinity@taboost.me": "Trin",
       "wesley@taboost.me": "Wesley"
+    }
+  },
+  "inbox_setup": {
+    "_comment": "Colin's Inbox Setup doc, 2026-12-07. Overrides the SOP until Marco's new SOP arrives (cross-check then). Read by backend/services/inbox_setup.py.",
+    "_groups": "Talent Select (own accounts, admin Beth): Sylvia, Brittanie, Lizz. Talent Partner (talent-mgmt@ by alias, admin Abby): BKuhl, Alana, Stephanie, Wesley, Lindsay, Jocelyn. Talent Access (talent-mgmt@ by alias, normal rate reply per Marco's SOP 2026-12-07, admin Marco): Angela, Jenn, Allee, Hana, Grayson. Roster Submissions: partnerships@ (alias of talent-mgmt@, admin Abby). Released, roster reply (talent-mgmt@ by alias, Reply-To partnerships@, SOP roster reply): Katrina, Trinity, Colleen, Audur, Kylika, Sam, Mahogany, Anastasiya (Marco confirmed 2026-12-07).",
+    "retired": [
+      "Audur",
+      "Colleen",
+      "Katrina",
+      "Kylika",
+      "Sam",
+      "Trin"
+    ],
+    "needs_connect": {
+      "Lizz": "lizz@ account still to be created and connected. Marco removed lizz@ from the talent-mgmt@ routing map (SOP 2026-12-07).",
+      "Sylvia": "sylvia@ is not connected yet (Talent Select, own account)."
     }
   },
   "stall_alarm": {

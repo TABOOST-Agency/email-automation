@@ -135,7 +135,13 @@ def record_token_failure(db, row, exc: Exception, *, auth_rejected: bool = True)
         )
     db.add(row)
     db.commit()
-    if deactivated:
+    retired = False
+    try:
+        from backend.services.inbox_setup import no_reconnect_keys
+        retired = (row.talent_key or "").lower() in no_reconnect_keys()
+    except Exception:  # noqa: BLE001
+        pass
+    if deactivated and not retired:  # retired accounts die on purpose (Inbox Setup)
         try:
             from backend.services.alerts import send_out_of_band_alert
             send_out_of_band_alert(

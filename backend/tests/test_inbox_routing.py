@@ -249,11 +249,18 @@ def test_alias_map_values_all_match_a_sop_key():
     assert not unknown, f"alias_map values with no sop.md profile: {sorted(unknown)}"
 
 
-def test_partnerships_talents_are_not_in_the_alias_map():
-    """They poll their own mailboxes — an alias entry would double-route them."""
+def test_released_talents_route_through_the_alias_map():
+    """Inbox Setup 2026-12-07: released talents' old addresses route to talent-mgmt@
+    and get their SOP roster reply. Talent Access aliases are in the map too
+    (Marco's SOP 2026-12-07)."""
     from backend.core.config import get_settings
 
-    alias_map = get_settings().app_config["single_inbox"]["alias_map"]
-    for alias in ("katrina@taboost.me", "kylika@taboost.me",
-                  "audur@taboost.me", "trinity@taboost.me"):
-        assert alias not in alias_map
+    cfg = get_settings().app_config
+    alias_map = cfg["single_inbox"]["alias_map"]
+    for alias, key in (("katrina@taboost.me", "Katrina"), ("trinity@taboost.me", "Trin"),
+                       ("colleen@taboost.me", "Colleen"), ("audur@taboost.me", "Audur"),
+                       ("kylika@taboost.me", "Kylika"), ("samjones@taboost.me", "Sam")):
+        assert alias_map.get(alias) == key
+    for alias in ("angela@taboost.me", "jenn@taboost.me", "allee@taboost.me",
+                  "hana@taboost.me", "grayson@taboost.me"):
+        assert alias in alias_map

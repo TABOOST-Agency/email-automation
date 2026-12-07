@@ -1,0 +1,92 @@
+"""Inbox Setup 2026-12-07 (Colin's doc, temporary SOP pending Marco's).
+
+Retired accounts (released / removed talents) are dead on purpose: they must never
+raise the stall alarm or a reconnect prompt. Talent Access gets the normal flow
+(Marco's SOP 2026-12-07).
+"""
+from datetime import datetime
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+from backend.models.db import ProcessedEmail, TalentToken
+from backend.services import inbox_setup, poller
+from backend.services.stall_alarm import _dead_tokens
+
+
+def test_layout_matches_the_inbox_setup_doc():
+    assert inbox_setup.retired_keys() == {"audur", "colleen", "katrina", "kylika", "sam", "trin"}
+    assert {r["talent_key"] for r in inbox_setup.needs_connect()} == {"Lizz", "Sylvia"}
+
+
+def _dead(db, key, email):
+    db.add(TalentToken(talent_key=key, email=email, access_token="a", refresh_token="r",
+                       active=False, deactivated_at=datetime.utcnow(),
+                       consecutive_failures=3,
+                       last_error="RefreshError: invalid_grant: Account has been deleted"))
+    db.commit()
+
+
+def test_retired_tokens_are_not_dead_tokens(db_session):
+    _dead(db_session, "Audur", "audur@taboost.me")
+    _dead(db_session, "Sam", "samjones@taboost.me")
+    _dead(db_session, "Sylvia", "sylvia@taboost.me")  # a real one still alarms
+    keys, _ = _dead_tokens(db_session)
+    assert [k.lower() for k in keys] == ["sylvia"]
+
+
+def _run(db, detail, mid):
+    """Real header parsing (get_to_address not mocked) with the real alias_map."""
+    from backend.core.config import get_settings
+    token = db.query(TalentToken).filter_by(email="talent-mgmt@taboost.me").first()
+    if token is None:
+        token = TalentToken(talent_key="shared-inbox", email="talent-mgmt@taboost.me",
+                            access_token="a", refresh_token="r", active=True)
+        db.add(token)
+        db.commit()
+    alias_map = get_settings().app_config["single_inbox"]["alias_map"]
+    with patch("backend.services.gmail.build_service", return_value=MagicMock()), \
+         patch("backend.services.gmail.get_message_detail", return_value=detail), \
+         patch("backend.services.poller._process_one_message") as mock_process:
+        result = poller._process_shared_inbox_message(
+            token.id, mid, alias_map=alias_map,
+            talent_map={k.lower(): p for k, p in get_settings().talent_profiles.items()},
+            draft_mode=True,
+        )
+    return result, mock_process
+
+
+@pytest.mark.parametrize("alias,key", [("angela@taboost.me", "Angela"), ("jenn@taboost.me", "Jenn"),
+                                       ("allee@taboost.me", "Allee"), ("hana@taboost.me", "Hana"),
+                                       ("grayson@taboost.me", "Grayson")])
+def test_talent_access_alias_gets_the_normal_flow(db_session, monkeypatch, alias, key):
+    """Marco's SOP 2026-12-07: Talent Access aliases are on talent-mgmt@ with normal replies."""
+    monkeypatch.setattr(poller, "_get_session_factory", lambda: (lambda: db_session))
+    detail = {"thread_id": "ta-" + key, "sender": key + "@brand.com", "subject": "Collab " + key,
+              "body_text": "Hi", "headers": {"bcc": alias, "to": "partner@brand.com",
+                                             "delivered-to": "talent-mgmt@taboost.me"},
+              "email_date": None}
+    _, mock_process = _run(db_session, detail, "ta-m-" + key)
+    assert mock_process.call_args.kwargs["talent_key"] == key
+
+
+@pytest.mark.parametrize("alias,key", [("katrina@taboost.me", "Katrina"), ("trinity@taboost.me", "Trin"),
+                                       ("colleen@taboost.me", "Colleen"), ("samjones@taboost.me", "Sam")])
+def test_released_alias_routes_to_its_talent(db_session, monkeypatch, alias, key):
+    monkeypatch.setattr(poller, "_get_session_factory", lambda: (lambda: db_session))
+    detail = {"thread_id": "r-" + key, "sender": "brand@x.com", "subject": "Collab",
+              "body_text": "Hi", "headers": {"to": alias, "delivered-to": "talent-mgmt@taboost.me"},
+              "email_date": None}
+    from backend.core.config import get_settings
+    tm = {k.lower(): p for k, p in get_settings().talent_profiles.items()}
+    token = TalentToken(talent_key="shared-inbox", email="talent-mgmt@taboost.me",
+                        access_token="a", refresh_token="r", active=True)
+    db_session.add(token)
+    db_session.commit()
+    alias_map = get_settings().app_config["single_inbox"]["alias_map"]
+    with patch("backend.services.gmail.build_service", return_value=MagicMock()), \
+         patch("backend.services.gmail.get_message_detail", return_value=detail), \
+         patch("backend.services.poller._process_one_message") as mock_process:
+        poller._process_shared_inbox_message(token.id, "r-m-" + key, alias_map=alias_map,
+                                             talent_map=tm, draft_mode=True)
+    assert mock_process.call_args.kwargs["talent_key"] == key

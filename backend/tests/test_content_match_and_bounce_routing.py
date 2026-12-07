@@ -126,7 +126,7 @@ def env(db_session, monkeypatch):
 
 def test_content_match_routes_instead_of_unrouted(env):
     detail = {
-        "thread_id": "t1", "sender": "arryn@oghom.com", "subject": "Re: OGHom x Jenn Lyles",
+        "thread_id": "t1", "sender": "arryn@oghom.com", "subject": "Re: OGHom x Stephanie Stimson",
         "body_text": "Would love to collaborate!", "headers": {"to": "talent-mgmt@taboost.me"},
         "email_date": None,
     }
@@ -136,12 +136,12 @@ def test_content_match_routes_instead_of_unrouted(env):
          patch("backend.services.gmail.get_to_address", return_value=None), \
          patch("backend.services.poller._process_one_message") as mock_process:
         poller._process_shared_inbox_message(
-            token.id, "m1", alias_map={}, talent_map={"jenn": _profile("Jenn", "Jenn Lyles")},
+            token.id, "m1", alias_map={}, talent_map={"stephanie": _profile("Stephanie", "Stephanie Stimson")},
             draft_mode=True,
         )
 
     assert mock_process.called
-    assert mock_process.call_args.kwargs["talent_key"] == "Jenn"
+    assert mock_process.call_args.kwargs["talent_key"] == "Stephanie"
     assert env.query(ProcessedEmail).filter(ProcessedEmail.talent_key == "UNROUTED").count() == 0
 
 
@@ -181,7 +181,7 @@ def test_still_genuinely_unroutable_falls_through_to_unrouted(env):
          patch("backend.services.gmail.get_to_address", return_value=None), \
          patch("backend.services.poller._process_one_message") as mock_process:
         poller._process_shared_inbox_message(
-            token.id, "m3", alias_map={}, talent_map={"jenn": _profile("Jenn", "Jenn Lyles")},
+            token.id, "m3", alias_map={}, talent_map={"stephanie": _profile("Stephanie", "Stephanie Stimson")},
             draft_mode=True,
         )
 

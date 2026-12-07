@@ -1670,6 +1670,11 @@ function buildSysIssues() {
             '" target="_blank" rel="noopener" title="Reconnect Gmail">' + esc(name) + '</a>' + since +
             ' — not polled, triaged or drafted until reconnected' + why });
   });
+  // Inbox Setup reminders: accounts still to be created or connected. Not an alarm.
+  (state.health?.pipeline?.needs_connect || []).forEach(r => {
+    issues.push({ sev: 'warn', label: 'Needs connect',
+      html: esc(r.talent_key) + ' — ' + esc(r.note || 'inbox not connected yet') });
+  });
   if (dead.length > MAX_DEAD) {
     issues.push({ sev: 'crit', label: 'Gmail disconnected', html: '+ ' + (dead.length - MAX_DEAD) + ' more inboxes' });
   }
@@ -2082,6 +2087,8 @@ function renderSidebar() {
 // above), talents with repeated refresh failures, and system inboxes like
 // talent-mgmt that have no sop.md profile at all.
 function needsReconnect(health) {
+  // Retired accounts (Inbox Setup 2026-12-07) are off on purpose.
+  if (health && health.retired) return false;
   return !!health && (!health.active || (health.consecutive_failures ?? 0) >= 2);
 }
 
