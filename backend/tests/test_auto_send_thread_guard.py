@@ -193,3 +193,33 @@ def test_e2e_manual_reply_blocks_and_dismisses(db_session):
     send.assert_not_called()
     db_session.refresh(d)
     assert d.dismissed, "a human reply should dismiss the draft"
+
+
+# ── stuck drafts (2026-12-07) ────────────────────────────────────────────────
+
+
+def test_gmail_404_stops_retrying_the_draft(db_session):
+    """A draft written in a since-deleted talent mailbox 404s from talent-mgmt@.
+    It must be marked for a person, not retried every minute forever."""
+    from backend.services import auto_send
+
+    d = _pending_draft(db_session, "Katrina")
+    token = make_token(db_session, talent_key="talentmgmt")
+    err = '<HttpError 404 when requesting .../messages/send returned "Requested entity was not found.">'
+    with patch.object(auto_send.gmail_svc, "send_reply", return_value=(False, err)):
+        auto_send._send_draft(db_session, d, token, MagicMock())
+    db_session.refresh(d)
+    assert d.validation_failed is True
+    assert "404" in d.validation_error
+    assert d.status == DraftStatus.pending and d.send_claimed_at is None
+
+
+def test_other_send_failures_still_retry(db_session):
+    from backend.services import auto_send
+
+    d = _pending_draft(db_session, "Alana")
+    token = make_token(db_session, talent_key="talentmgmt")
+    with patch.object(auto_send.gmail_svc, "send_reply", return_value=(False, "HttpError 500 backend error")):
+        auto_send._send_draft(db_session, d, token, MagicMock())
+    db_session.refresh(d)
+    assert not d.validation_failed

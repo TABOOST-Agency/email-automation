@@ -277,6 +277,15 @@ def _send_draft(db: Session, draft: Draft, token: TalentToken, service) -> None:
     if not success:
         logger.error("auto_send: Gmail send failed for draft %d (%s): %s", draft.id, draft.talent_key, send_error)
         draft.send_claimed_at = None
+        if "HttpError 404" in str(send_error):
+            # The thread is not in the sending mailbox (e.g. the draft was written in a
+            # talent's own account that has since been deleted, and the send now falls
+            # back to talent-mgmt@). Retrying can never succeed; stop and leave it for a person.
+            draft.validation_failed = True
+            draft.validation_error = (
+                "Gmail 404: this email thread is not in the sending mailbox "
+                f"({token.email}). Handle by hand."
+            )
         db.add(draft)
         db.commit()
         return
