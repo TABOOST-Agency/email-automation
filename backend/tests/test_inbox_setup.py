@@ -16,7 +16,7 @@ from backend.services.stall_alarm import _dead_tokens
 
 def test_layout_matches_the_inbox_setup_doc():
     assert inbox_setup.retired_keys() == {"audur", "colleen", "katrina", "kylika", "sam", "trin"}
-    assert {r["talent_key"] for r in inbox_setup.needs_connect()} == {"Lizz", "Sylvia"}
+    assert {r["talent_key"] for r in inbox_setup.needs_connect()} == {"BKuhl", "Lizz", "Sylvia"}
 
 
 def _dead(db, key, email):
@@ -90,3 +90,16 @@ def test_released_alias_routes_to_its_talent(db_session, monkeypatch, alias, key
         poller._process_shared_inbox_message(token.id, "r-m-" + key, alias_map=alias_map,
                                              talent_map=tm, draft_mode=True)
     assert mock_process.call_args.kwargs["talent_key"] == key
+
+
+def test_bkuhl_and_lizz_are_off_talent_mgmt():
+    """Marco 2026-12-07: BKuhl and Lizz get their own inboxes; no talent-mgmt@ alias or Reply-To."""
+    from backend.core.config import get_settings
+    from backend.services.inbox_routing import reply_to_for_talent
+
+    class Token:
+        email = "talent-mgmt@taboost.me"
+    cfg = get_settings().app_config
+    for alias, key in (("bkuhl@taboost.me", "BKuhl"), ("lizz@taboost.me", "Lizz")):
+        assert alias not in cfg["single_inbox"]["alias_map"]
+        assert reply_to_for_talent(key, token_row=Token()) is None

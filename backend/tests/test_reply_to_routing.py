@@ -97,7 +97,6 @@ def test_talent_access_gets_talent_mgmt_reply_to(talent_key):
 @pytest.mark.parametrize("talent_key,expected", [
     ("Mahogany", "partnerships@taboost.me"),
     ("Anastasiya", "partnerships@taboost.me"),
-    ("BKuhl", "talent-mgmt@taboost.me"),
 ])
 def test_former_creator_mgmt_talents_now_resolve(talent_key, expected):
     """V-16d rehomes the five talents orphaned by the retired creator-mgmt@ mailbox.
