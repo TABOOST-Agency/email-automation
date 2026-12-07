@@ -1,34 +1,28 @@
 Talent Email AI Guidelines
-Part 0 — Inbox Setup (2026-12-07, temporary; overrides the rest of this SOP until Marco's new SOP)
+Part 0 — Inbox Setup (Colin's list, 2026-12-07; overrides the rest of this SOP)
 
-Talent Select — Inbox Handling: Normal. Mail stays in each talent's own account. Admin: Beth.
-- Sylvia / sylvia@taboost.me (not connected yet)
-- Brittanie / bestiebriitt@taboost.me
-- Lizz / lizz@taboost.me (own account still to be created; removed from the talent-mgmt@ map per Marco)
-- Brittany Kuhl / bkuhl@taboost.me (own inbox still to be created; removed from the talent-mgmt@ map per Marco, 2026-12-07)
+NEVER ON — no automation, ever:
+- Sylvia / sylvia@taboost.me
+- Brittanie (Britt Hammer) / bestiebriitt@taboost.me
 
-Talent Partner — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me. Admin: Abby.
-- Alana, Stephanie, Wesley, Lindsay, Jocelyn
+OFF NOW — no automation; own inbox to be created and connected later:
+- Lizz / lizz@taboost.me
+- Brittany Kuhl / bkuhl@taboost.me
 
-Talent Access — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me and get the talent's normal Approved Response (Marco's SOP, 2026-12-07). Admin: Marco.
-- Angela, Jenn, Allee, Hana, Grayson
+OFF — no automation (Colin, 2026-12-07):
+- Hana, Grayson, Audur, Kylika, Mahogany, Anastasiya, Skyler
 
-Roster Submissions — Inbox Handling: Normal. partnerships@taboost.me (alias of talent-mgmt@), sent by the online form or roster. Admin: Abby.
+STILL ON AUTO — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me and get the talent's normal Approved Response.
+- Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee
 
-Released, roster reply — Inbox Handling: Normal. Their old addresses route to talent-mgmt@taboost.me and
+ROSTER REPLY — old addresses route to talent-mgmt@taboost.me with Reply-To: partnerships@taboost.me and
 get the talent's Approved Response below (the "view our full TABOOST Creator Roster" message).
-"Roster reply" means exactly that: the normal flow, with the roster message as the approved response.
 - Katrina / katrina@taboost.me
 - Trinity / trinity@taboost.me
 - Colleen / colleen@taboost.me
-- Audur / audur@taboost.me
-- Kylika / kylika@taboost.me
 - Sam Jones / samjones@taboost.me
-- Mahogany / mahogany@taboost.me
-- Anastasiya / anastasiya@taboost.me
-All of these are aliases on talent-mgmt@ with Reply-To: partnerships@taboost.me (Marco, 2026-12-07).
 
-Admins own every human-review email for their group after the automation handles the inbound message.
+Roster Submissions — partnerships@taboost.me (alias of talent-mgmt@), sent by the online form or roster.
 
 Part 1 — Global Workflow Rules
 
@@ -341,19 +335,13 @@ Use Reply-To: talent-mgmt@taboost.me for the following talent inboxes:
 - Lindsay / lindsay@taboost.me
 - Allee / allee@taboost.me
 - Angela / angela@taboost.me
-- Hana / hana@taboost.me
 - Jenn / jenn@taboost.me
-- Grayson / grayson@taboost.me
 
 Use Reply-To: partnerships@taboost.me for the following talent inboxes:
 
 - Katrina / katrina@taboost.me
 - Colleen / colleen@taboost.me
-- Kylika / kylika@taboost.me
-- Audur / audur@taboost.me
 - Trinity / trinity@taboost.me
-- Mahogany / mahogany@taboost.me
-- Anastasiya / anastasiya@taboost.me
 - Sam Jones / samjones@taboost.me
 
 If a talent or inbox is not listed here, leave Reply-To blank/default.
@@ -386,7 +374,7 @@ Manager: Cara Best <cara@taboost.me>
 Gmail: Gmail - Anastasiya
 Min Rate: $750 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -430,7 +418,7 @@ Manager: Chenni Li <chenni@taboost.me>
 Gmail: Gmail - Hana
 Min Rate: $750 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -495,7 +483,7 @@ Manager: Nicole Park <nicole@taboost.me>
 Gmail: Gmail - Grayson
 Min Rate: $750 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -516,7 +504,7 @@ Manager: Nicole Park <nicole@taboost.me>
 Gmail: Gmail - Kylika
 Min Rate: $750 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -536,7 +524,7 @@ Manager: Nicole Park <nicole@taboost.me>
 Gmail: Gmail - Audur
 Min Rate: $800 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -578,7 +566,7 @@ Manager: Marco Perez <marco@taboost.me>
 Gmail: Gmail - Skyler
 Min Rate: $300 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -644,7 +632,7 @@ Manager: Chenni Li <chenni@taboost.me>
 Gmail: Gmail - Brittanie
 Min Rate: $1000 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -731,7 +719,7 @@ Manager: Cara Best <cara@taboost.me>
 Gmail: Gmail - Mahogany
 Min Rate: $1000 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:

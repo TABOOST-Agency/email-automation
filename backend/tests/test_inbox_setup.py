@@ -16,7 +16,7 @@ from backend.services.stall_alarm import _dead_tokens
 
 def test_layout_matches_the_inbox_setup_doc():
     assert inbox_setup.retired_keys() == {"audur", "colleen", "katrina", "kylika", "sam", "trin"}
-    assert {r["talent_key"] for r in inbox_setup.needs_connect()} == {"BKuhl", "Lizz", "Sylvia"}
+    assert {r["talent_key"] for r in inbox_setup.needs_connect()} == {"BKuhl", "Lizz"}
 
 
 def _dead(db, key, email):
@@ -57,8 +57,7 @@ def _run(db, detail, mid):
 
 
 @pytest.mark.parametrize("alias,key", [("angela@taboost.me", "Angela"), ("jenn@taboost.me", "Jenn"),
-                                       ("allee@taboost.me", "Allee"), ("hana@taboost.me", "Hana"),
-                                       ("grayson@taboost.me", "Grayson")])
+                                       ("allee@taboost.me", "Allee")])
 def test_talent_access_alias_gets_the_normal_flow(db_session, monkeypatch, alias, key):
     """Marco's SOP 2026-12-07: Talent Access aliases are on talent-mgmt@ with normal replies."""
     monkeypatch.setattr(poller, "_get_session_factory", lambda: (lambda: db_session))
@@ -103,3 +102,32 @@ def test_bkuhl_and_lizz_are_off_talent_mgmt():
     for alias, key in (("bkuhl@taboost.me", "BKuhl"), ("lizz@taboost.me", "Lizz")):
         assert alias not in cfg["single_inbox"]["alias_map"]
         assert reply_to_for_talent(key, token_row=Token()) is None
+
+
+ON_AUTO = {"Alana", "Stephanie", "Wesley", "Lindsay", "Jocelyn", "Angela", "Jenn", "Allee"}
+ROSTER = {"Katrina", "Trin", "Colleen", "Sam"}
+
+
+def test_colins_on_off_list_2026_12_07():
+    """Colin's list 2026-12-07: only STILL ON AUTO + ROSTER REPLY are routed; everyone else is off."""
+    from backend.core.config import get_settings
+
+    s = get_settings()
+    cfg = s.app_config
+    assert set(cfg["single_inbox"]["alias_map"].values()) == ON_AUTO | ROSTER
+    groups = cfg["reply_to_routing"]["groups"]
+    assert {cfg["single_inbox"]["alias_map"][a] for a in groups["talent-mgmt@taboost.me"]} == ON_AUTO
+    assert {cfg["single_inbox"]["alias_map"][a] for a in groups["partnerships@taboost.me"]} == ROSTER
+    profiles = s.talent_profiles
+    for key in ("Brittanie", "Skyler", "Hana", "Grayson", "Audur", "Kylika", "Mahogany", "Anastasiya"):
+        assert profiles[key].paused, key
+    for key in ON_AUTO | ROSTER:
+        assert not profiles[key].paused, key
+
+
+def test_paused_own_inbox_is_not_polled():
+    """Brittanie and Skyler have live tokens; Paused: yes drops them from the poller's talent map."""
+    from backend.core.config import get_settings
+    keys = poller._talent_profile_map(get_settings())
+    assert "brittanie" not in keys and "skyler" not in keys
+    assert {k.lower() for k in ON_AUTO | ROSTER} <= set(keys)

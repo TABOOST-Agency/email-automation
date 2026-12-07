@@ -86,24 +86,12 @@ def test_talent_key_is_case_insensitive():
     assert reply_to_for_talent("ALANA") == "talent-mgmt@taboost.me"
 
 
-@pytest.mark.parametrize("talent_key", ["Angela", "Jenn", "Allee", "Hana", "Grayson"])
+@pytest.mark.parametrize("talent_key", ["Angela", "Jenn", "Allee"])
 def test_talent_access_gets_talent_mgmt_reply_to(talent_key):
     """Marco's SOP 2026-12-07: Talent Access is in the talent-mgmt@ routing map."""
     class Token:
         email = "talent-mgmt@taboost.me"
     assert reply_to_for_talent(talent_key, token_row=Token()) == "talent-mgmt@taboost.me"
-
-
-@pytest.mark.parametrize("talent_key,expected", [
-    ("Mahogany", "partnerships@taboost.me"),
-    ("Anastasiya", "partnerships@taboost.me"),
-])
-def test_former_creator_mgmt_talents_now_resolve(talent_key, expected):
-    """V-16d rehomes the five talents orphaned by the retired creator-mgmt@ mailbox.
-    Before this they sent with no Reply-To and brand replies were unrouted."""
-    class Token:
-        email = "talent-mgmt@taboost.me"
-    assert reply_to_for_talent(talent_key, token_row=Token()) == expected
 
 
 def test_lindsay_routes_to_talent_mgmt():

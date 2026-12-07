@@ -43,8 +43,8 @@ def _decode_raw(raw_b64: str) -> email_lib.message.Message:
 
 @pytest.mark.parametrize("inbox", [
     "katrina@taboost.me",
-    "kylika@taboost.me",
-    "audur@taboost.me",
+    "colleen@taboost.me",
+    "samjones@taboost.me",
     "trinity@taboost.me",
 ])
 def test_partnerships_inboxes_get_reply_to(inbox):
@@ -88,7 +88,7 @@ def test_reply_to_keys_off_token_email_not_talent_key():
     # the shared inbox must NOT get the header.
     assert reply_to_for_token(_token(SHARED, talent_key="Katrina")) is None
     # And the reverse: the key is irrelevant when the mailbox is a member.
-    assert reply_to_for_token(_token("audur@taboost.me", talent_key="whatever")) == PARTNERSHIPS
+    assert reply_to_for_token(_token("colleen@taboost.me", talent_key="whatever")) == PARTNERSHIPS
 
 
 def test_reply_to_never_raises_on_broken_config():
@@ -258,9 +258,7 @@ def test_released_talents_route_through_the_alias_map():
     cfg = get_settings().app_config
     alias_map = cfg["single_inbox"]["alias_map"]
     for alias, key in (("katrina@taboost.me", "Katrina"), ("trinity@taboost.me", "Trin"),
-                       ("colleen@taboost.me", "Colleen"), ("audur@taboost.me", "Audur"),
-                       ("kylika@taboost.me", "Kylika"), ("samjones@taboost.me", "Sam")):
+                       ("colleen@taboost.me", "Colleen"), ("samjones@taboost.me", "Sam")):
         assert alias_map.get(alias) == key
-    for alias in ("angela@taboost.me", "jenn@taboost.me", "allee@taboost.me",
-                  "hana@taboost.me", "grayson@taboost.me"):
+    for alias in ("angela@taboost.me", "jenn@taboost.me", "allee@taboost.me"):
         assert alias in alias_map
