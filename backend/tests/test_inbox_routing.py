@@ -251,8 +251,8 @@ def test_alias_map_values_all_match_a_sop_key():
 
 def test_released_talents_route_through_the_alias_map():
     """Inbox Setup 2026-12-07: released talents' old addresses route to talent-mgmt@
-    and get their SOP roster reply. Talent Access aliases are handled by hand and
-    must NOT be in the alias map."""
+    and get their SOP roster reply. Talent Access aliases are in the map too
+    (Marco's SOP 2026-12-07)."""
     from backend.core.config import get_settings
 
     cfg = get_settings().app_config
@@ -261,5 +261,6 @@ def test_released_talents_route_through_the_alias_map():
                        ("colleen@taboost.me", "Colleen"), ("audur@taboost.me", "Audur"),
                        ("kylika@taboost.me", "Kylika"), ("samjones@taboost.me", "Sam")):
         assert alias_map.get(alias) == key
-    for alias in cfg["inbox_setup"]["manual_aliases"]:
-        assert alias not in alias_map
+    for alias in ("angela@taboost.me", "jenn@taboost.me", "allee@taboost.me",
+                  "hana@taboost.me", "grayson@taboost.me"):
+        assert alias in alias_map

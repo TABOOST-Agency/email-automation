@@ -9,8 +9,7 @@ Talent Select — Inbox Handling: Normal. Mail stays in each talent's own accoun
 Talent Partner — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me. Admin: Abby.
 - Brittany Kuhl, Alana, Stephanie, Wesley, Lindsay, Jocelyn
 
-Talent Access — Inbox Handling: none. Mail lives at talent@taboost.me; creators loop them in. Admin: Marco.
-The automation never triages or drafts for these talents.
+Talent Access — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me and get the talent's normal Approved Response (Marco's SOP, 2026-12-07). Admin: Marco.
 - Angela, Jenn, Allee, Hana, Grayson
 
 Roster Submissions — Inbox Handling: Normal. partnerships@taboost.me (alias of talent-mgmt@), sent by the online form or roster. Admin: Abby.
@@ -340,9 +339,11 @@ Use Reply-To: talent-mgmt@taboost.me for the following talent inboxes:
 - Wesley / wesley@taboost.me
 - Lindsay / lindsay@taboost.me
 - BKuhl / bkuhl@taboost.me
-
-(Talent Access — Angela, Jenn, Allee, Hana, Grayson — is handled by hand at
-talent@taboost.me and gets no automated reply. See Part 0.)
+- Allee / allee@taboost.me
+- Angela / angela@taboost.me
+- Hana / hana@taboost.me
+- Jenn / jenn@taboost.me
+- Grayson / grayson@taboost.me
 
 Use Reply-To: partnerships@taboost.me for the following talent inboxes:
 

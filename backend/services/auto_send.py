@@ -72,12 +72,8 @@ def run_auto_send(db: Session) -> None:
     except Exception as exc:  # noqa: BLE001
         logger.warning("auto_send: stale-claim check failed (non-fatal): %s", exc)
 
-    # Inbox Setup 2026-12-07: Talent Access is handled by hand — never auto-sent.
-    from backend.services.inbox_setup import manual_keys
-    manual = manual_keys(settings)
     talents: list[str] = [
-        key for key, p in settings.talent_profiles.items()
-        if p.auto_send and not p.paused and key.lower() not in manual
+        key for key, p in settings.talent_profiles.items() if p.auto_send and not p.paused
     ]
     if not talents:
         return

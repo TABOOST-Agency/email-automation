@@ -73,7 +73,6 @@ def _dead_tokens(db: Session) -> tuple[list[str], list[dict]]:
         logger.warning("stall_alarm: dead-token query failed: %s", exc)
         return [], []
     # Inbox Setup 2026-12-07: a retired account (released / removed talent) or a
-    # Talent Access talent handled by hand is dead on purpose — never an alarm.
     try:
         from backend.services.inbox_setup import no_reconnect_keys
         skip = no_reconnect_keys()

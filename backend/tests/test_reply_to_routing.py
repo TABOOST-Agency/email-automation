@@ -87,11 +87,11 @@ def test_talent_key_is_case_insensitive():
 
 
 @pytest.mark.parametrize("talent_key", ["Angela", "Jenn", "Allee", "Hana", "Grayson"])
-def test_talent_access_gets_no_reply_to(talent_key):
-    """Inbox Setup 2026-12-07: Talent Access is handled by hand at talent@ — no group."""
+def test_talent_access_gets_talent_mgmt_reply_to(talent_key):
+    """Marco's SOP 2026-12-07: Talent Access is in the talent-mgmt@ routing map."""
     class Token:
         email = "talent-mgmt@taboost.me"
-    assert reply_to_for_talent(talent_key, token_row=Token()) is None
+    assert reply_to_for_talent(talent_key, token_row=Token()) == "talent-mgmt@taboost.me"
 
 
 @pytest.mark.parametrize("talent_key,expected", [

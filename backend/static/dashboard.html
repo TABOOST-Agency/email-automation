@@ -2087,7 +2087,7 @@ function renderSidebar() {
 // above), talents with repeated refresh failures, and system inboxes like
 // talent-mgmt that have no sop.md profile at all.
 function needsReconnect(health) {
-  // Retired accounts and Talent Access (Inbox Setup 2026-12-07) are off on purpose.
+  // Retired accounts (Inbox Setup 2026-12-07) are off on purpose.
   if (health && health.retired) return false;
   return !!health && (!health.active || (health.consecutive_failures ?? 0) >= 2);
 }
