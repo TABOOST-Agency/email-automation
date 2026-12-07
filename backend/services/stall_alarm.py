@@ -72,6 +72,11 @@ def _dead_tokens(db: Session) -> tuple[list[str], list[dict]]:
     except Exception as exc:  # noqa: BLE001
         logger.warning("stall_alarm: dead-token query failed: %s", exc)
         return [], []
+    # Inbox Setup 2026-12-07: a retired account (released / removed talent) or a
+    # Talent Access talent handled by hand is dead on purpose — never an alarm.
+    from backend.services.inbox_setup import no_reconnect_keys
+    skip = no_reconnect_keys()
+    rows = [t for t in rows if (t.talent_key or "").lower() not in skip]
     details = [
         {
             "talent_key": t.talent_key,
@@ -83,6 +88,16 @@ def _dead_tokens(db: Session) -> tuple[list[str], list[dict]]:
         for t in rows
     ]
     return [t.talent_key for t in rows], details
+
+
+def _needs_connect() -> list[dict]:
+    """Inboxes still to be created or connected — a reminder, never a stall reason."""
+    try:
+        from backend.services.inbox_setup import needs_connect
+        return needs_connect()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("stall_alarm: needs_connect read failed: %s", exc)
+        return []
 
 
 def check_pipeline_stall(db: Session) -> dict:
@@ -241,6 +256,7 @@ def check_pipeline_stall(db: Session) -> dict:
         "retry_pending_overdue": retry_pending_overdue,
         "dead_tokens": dead_tokens,
         "dead_token_details": dead_token_details,
+        "needs_connect": _needs_connect(),
         "paused_talents": [{"talent_key": k, "minutes_paused": round(m)} for k, m in paused_talents],
         "stale_escalations": stale_escalations,
         "score2_backlog_total": score2_total,

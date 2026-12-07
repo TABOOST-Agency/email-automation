@@ -981,16 +981,21 @@ def recover_fallbacks(
 def token_health(db: Session = Depends(get_db)):
     """Per-talent token health: consecutive failures, last error, last poll time."""
     rows = db.query(TalentToken).all()
+    # Inbox Setup 2026-12-07: retired accounts and Talent Access (by hand) are off on
+    # purpose — never "dead", never a reconnect prompt.
+    from backend.services.inbox_setup import no_reconnect_keys
+    retired = no_reconnect_keys()
     return [
         {
             "talent_key": r.talent_key,
+            "retired": (r.talent_key or "").lower() in retired,
             "email": r.email,
             "active": r.active,
             "consecutive_failures": r.consecutive_failures or 0,
             "last_error": r.last_error,
             "deactivated_at": r.deactivated_at.isoformat() if r.deactivated_at else None,
             # Dead = switched off after failing (not a deliberately-inactive shared-inbox talent).
-            "dead": (not r.active) and bool(
+            "dead": (not r.active) and (r.talent_key or "").lower() not in retired and bool(
                 r.deactivated_at or (r.consecutive_failures or 0) > 0 or r.last_error
             ),
             "last_poll_at": r.last_poll_at.isoformat() if r.last_poll_at else None,

@@ -47,7 +47,7 @@ def _detail(thread_id, sender="brand@x.com"):
     }
 
 
-ALLEE = TalentProfile(key="Allee", full_name="Allee", minimum_rate_usd=500, manager="", paused=False, manager_email="", gmail_connection_name="", rate_unit="per video", auto_send=True, personal_emails=[], has_approved_response=True)
+ALANA = TalentProfile(key="Alana", full_name="Alana", minimum_rate_usd=500, manager="", paused=False, manager_email="", gmail_connection_name="", rate_unit="per video", auto_send=True, personal_emails=[], has_approved_response=True)
 
 
 @pytest.fixture
@@ -58,9 +58,9 @@ def env(db_session, monkeypatch):
 
 def test_reply_with_no_alias_routes_to_the_threads_prior_talent(env):
     """The core case: a brand's counter-offer reply has no alias anywhere, but the
-    thread already resolved to Allee — it must go to Allee, not UNROUTED."""
+    thread already resolved to Alana — it must go to Alana, not UNROUTED."""
     token = _token(env)
-    _prior_resolved(env, "t1", "Allee")
+    _prior_resolved(env, "t1", "Alana")
 
     with patch("backend.services.gmail.build_service", return_value=MagicMock()), \
          patch("backend.services.gmail.get_message_detail", return_value=_detail("t1")), \
@@ -68,11 +68,11 @@ def test_reply_with_no_alias_routes_to_the_threads_prior_talent(env):
          patch("backend.services.gmail.thread_has_prior_sent_reply", return_value=True), \
          patch("backend.services.poller._process_one_message") as mock_process:
         poller._process_shared_inbox_message(
-            token.id, "m1", alias_map={}, talent_map={"allee": ALLEE}, draft_mode=True,
+            token.id, "m1", alias_map={}, talent_map={"alana": ALANA}, draft_mode=True,
         )
 
     assert mock_process.called
-    assert mock_process.call_args.kwargs["talent_key"] == "Allee"
+    assert mock_process.call_args.kwargs["talent_key"] == "Alana"
 
 
 def test_brand_new_thread_with_no_prior_resolution_stays_unrouted(env):
@@ -85,7 +85,7 @@ def test_brand_new_thread_with_no_prior_resolution_stays_unrouted(env):
          patch("backend.services.gmail.get_to_address", return_value=None), \
          patch("backend.services.poller._process_one_message") as mock_process:
         result = poller._process_shared_inbox_message(
-            token.id, "m2", alias_map={}, talent_map={"allee": ALLEE}, draft_mode=True,
+            token.id, "m2", alias_map={}, talent_map={"alana": ALANA}, draft_mode=True,
         )
 
     assert not mock_process.called
@@ -99,19 +99,19 @@ def test_a_direct_alias_match_is_never_overridden_by_the_fallback(env):
     addressed to a different talent's alias must never be redirected by thread
     history from an unrelated prior email."""
     token = _token(env)
-    _prior_resolved(env, "t3", "Hana")
+    _prior_resolved(env, "t3", "Wesley")
 
     with patch("backend.services.gmail.build_service", return_value=MagicMock()), \
          patch("backend.services.gmail.get_message_detail", return_value=_detail("t3")), \
-         patch("backend.services.gmail.get_to_address", return_value="allee@taboost.me"), \
-         patch("backend.services.poller._resolve_talent_from_to", return_value="Allee"), \
+         patch("backend.services.gmail.get_to_address", return_value="alana@taboost.me"), \
+         patch("backend.services.poller._resolve_talent_from_to", return_value="Alana"), \
          patch("backend.services.poller._process_one_message") as mock_process:
         poller._process_shared_inbox_message(
-            token.id, "m3", alias_map={"allee@taboost.me": "Allee"},
-            talent_map={"allee": ALLEE, "hana": ALLEE}, draft_mode=True,
+            token.id, "m3", alias_map={"alana@taboost.me": "Alana"},
+            talent_map={"alana": ALANA, "wesley": ALANA}, draft_mode=True,
         )
 
-    assert mock_process.call_args.kwargs["talent_key"] == "Allee"
+    assert mock_process.call_args.kwargs["talent_key"] == "Alana"
 
 
 def test_fallback_never_targets_a_paused_or_removed_talent(env):
@@ -125,7 +125,7 @@ def test_fallback_never_targets_a_paused_or_removed_talent(env):
          patch("backend.services.gmail.get_to_address", return_value=None), \
          patch("backend.services.poller._process_one_message") as mock_process:
         result = poller._process_shared_inbox_message(
-            token.id, "m4", alias_map={}, talent_map={"allee": ALLEE}, draft_mode=True,
+            token.id, "m4", alias_map={}, talent_map={"alana": ALANA}, draft_mode=True,
         )
 
     assert not mock_process.called
@@ -147,7 +147,7 @@ def test_an_unrouted_marker_row_is_never_treated_as_a_prior_resolution(env):
          patch("backend.services.gmail.get_to_address", return_value=None), \
          patch("backend.services.poller._process_one_message") as mock_process:
         result = poller._process_shared_inbox_message(
-            token.id, "m5", alias_map={}, talent_map={"allee": ALLEE}, draft_mode=True,
+            token.id, "m5", alias_map={}, talent_map={"alana": ALANA}, draft_mode=True,
         )
 
     assert not mock_process.called

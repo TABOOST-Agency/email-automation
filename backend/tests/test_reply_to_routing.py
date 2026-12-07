@@ -70,13 +70,10 @@ def test_live_groups_are_present():
 
 @pytest.mark.parametrize("talent_key,expected", [
     # talent-mgmt — previously resolved to None because the token is the shared inbox
-    ("Allee", "talent-mgmt@taboost.me"),
     ("Lizz", "talent-mgmt@taboost.me"),
-    ("Angela", "talent-mgmt@taboost.me"),
     ("Alana", "talent-mgmt@taboost.me"),
     ("Stephanie", "talent-mgmt@taboost.me"),
     ("Jocelyn", "talent-mgmt@taboost.me"),
-    ("Hana", "talent-mgmt@taboost.me"),
     ("Wesley", "talent-mgmt@taboost.me"),
 ])
 def test_shared_inbox_talents_resolve_by_alias(talent_key, expected):
@@ -86,15 +83,21 @@ def test_shared_inbox_talents_resolve_by_alias(talent_key, expected):
 
 
 def test_talent_key_is_case_insensitive():
-    assert reply_to_for_talent("allee") == "talent-mgmt@taboost.me"
-    assert reply_to_for_talent("ALLEE") == "talent-mgmt@taboost.me"
+    assert reply_to_for_talent("alana") == "talent-mgmt@taboost.me"
+    assert reply_to_for_talent("ALANA") == "talent-mgmt@taboost.me"
+
+
+@pytest.mark.parametrize("talent_key", ["Angela", "Jenn", "Allee", "Hana", "Grayson"])
+def test_talent_access_gets_no_reply_to(talent_key):
+    """Inbox Setup 2026-12-07: Talent Access is handled by hand at talent@ — no group."""
+    class Token:
+        email = "talent-mgmt@taboost.me"
+    assert reply_to_for_talent(talent_key, token_row=Token()) is None
 
 
 @pytest.mark.parametrize("talent_key,expected", [
     ("Mahogany", "partnerships@taboost.me"),
     ("Anastasiya", "partnerships@taboost.me"),
-    ("Jenn", "talent-mgmt@taboost.me"),
-    ("Grayson", "talent-mgmt@taboost.me"),
     ("BKuhl", "talent-mgmt@taboost.me"),
 ])
 def test_former_creator_mgmt_talents_now_resolve(talent_key, expected):

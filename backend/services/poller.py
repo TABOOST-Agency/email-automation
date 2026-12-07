@@ -41,6 +41,7 @@ from backend.services.inbox_routing import (
     is_shared_inbox_token,
     shared_inbox_email,
 )
+from backend.services.inbox_setup import manual_aliases, manual_keys
 from backend.services.inbox_sync import fetch_pending_bodies, sync_inbox_for_talent
 from backend.services.runtime_state import is_ai_enabled
 from backend.services.oauth import TokenRefreshError, record_token_failure
@@ -363,12 +364,16 @@ def _poll_individual_tokens(
     """
     active_tokens = db.query(TalentToken).filter(TalentToken.active == True).all()  # noqa: E712
     all_profile_keys = {k.lower() for k in settings.talent_profiles}
+    manual = manual_keys(settings)
 
     jobs: list[tuple[int, TalentProfile, bool]] = []
     for token_row in active_tokens:
         if is_shared_inbox_token(token_row, settings=settings):
             continue
         key_lower = (token_row.talent_key or "").lower()
+        if key_lower in manual:
+            logger.info("Skipping %s — Talent Access, handled by hand (inbox_setup)", token_row.talent_key)
+            continue
         profile = talent_map.get(key_lower)
         if not profile:
             if key_lower in all_profile_keys:
@@ -568,6 +573,9 @@ def _process_shared_inbox_message(
         # SOP v16 Rule 12 — resolve talent from original recipient header
         to_address = gmail_svc.get_to_address(detail, alias_map)
         talent_key = _resolve_talent_from_to(to_address, alias_map)
+        if talent_key is None:
+            # Inbox Setup 2026-12-07: Talent Access aliases are handled by hand.
+            talent_key = manual_aliases().get((to_address or "").lower().strip())
         thread_id = detail.get("thread_id", "")
 
         if talent_key is None and thread_id:
@@ -623,6 +631,36 @@ def _process_shared_inbox_message(
                     "alias or thread match — routing there instead of UNROUTED.",
                     message_id, talent_key,
                 )
+
+        if talent_key is not None and talent_key.lower() in manual_keys():
+            # Talent Access (Inbox Setup 2026-12-07): never triage or draft. Leave the
+            # mail untouched in the inbox for Marco, record it under the talent so it
+            # is not re-read every cycle and is not counted as UNROUTED.
+            logger.info(
+                "Talent Access email %s for %s — handled by hand, left in inbox.",
+                message_id, talent_key,
+            )
+            from sqlalchemy.exc import IntegrityError
+            try:
+                db.add(ProcessedEmail(
+                    talent_key=talent_key,
+                    gmail_message_id=message_id,
+                    thread_id=thread_id,
+                    sender=detail.get("sender", ""),
+                    subject=detail.get("subject", ""),
+                    score=0,
+                    offer_type="Human Admin Required",
+                    triage_reason="Talent Access — handled by hand (Inbox Setup), no automation",
+                    status=EmailStatus.flagged,
+                    to_address=to_address,
+                    body_text=detail.get("body_text", "")[:500] if detail.get("body_text") else None,
+                    email_date=detail.get("email_date"),
+                ))
+                db.commit()
+            except IntegrityError:
+                db.rollback()
+            summary["processed"] += 1
+            return {"summary": summary}
 
         if talent_key is None:
             # Unrecognized alias — leave in inbox, log for human review (Option B)
