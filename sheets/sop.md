@@ -4,7 +4,7 @@ Part 0 — Inbox Setup (2026-12-07, temporary; overrides the rest of this SOP un
 Talent Select — Inbox Handling: Normal. Mail stays in each talent's own account. Admin: Beth.
 - Sylvia / sylvia@taboost.me (not connected yet)
 - Brittanie / bestiebriitt@taboost.me
-- Lizz / lizz@taboost.me (own account still to be created; routes through talent-mgmt@ until then)
+- Lizz / lizz@taboost.me (own account still to be created; removed from the talent-mgmt@ map per Marco)
 
 Talent Partner — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me. Admin: Abby.
 - Brittany Kuhl, Alana, Stephanie, Wesley, Lindsay, Jocelyn
@@ -334,7 +334,6 @@ Part 3 — Reply-To Routing List
 
 Use Reply-To: talent-mgmt@taboost.me for the following talent inboxes:
 
-- Lizz / lizz@taboost.me
 - Alana / alana@taboost.me
 - Stephanie / stephanie@taboost.me
 - Jocelyn / jocelyn@taboost.me
@@ -779,7 +778,7 @@ Paused: no
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
-Thanks for reaching out about working with Sam!
+Thanks for reaching out about working with Sam Jones!
 
 You can view our full [TABOOST Creator Roster](https://talent.taboost.me) to explore additional talent.
 

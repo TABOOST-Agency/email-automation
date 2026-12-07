@@ -121,7 +121,6 @@
         "bkuhl@taboost.me",
         "jocelyn@taboost.me",
         "lindsay@taboost.me",
-        "lizz@taboost.me",
         "stephanie@taboost.me",
         "wesley@taboost.me"
       ],
@@ -151,7 +150,6 @@
       "katrina@taboost.me": "Katrina",
       "kylika@taboost.me": "Kylika",
       "lindsay@taboost.me": "Lindsay",
-      "lizz@taboost.me": "Lizz",
       "mahogany@taboost.me": "Mahogany",
       "samjones@taboost.me": "Sam",
       "stephanie@taboost.me": "Stephanie",
@@ -178,7 +176,7 @@
       "jenn@taboost.me": "Jenn"
     },
     "needs_connect": {
-      "Lizz": "lizz@ account still to be created. Mail goes through talent-mgmt@ until then; switch her to her own account once it exists.",
+      "Lizz": "lizz@ account still to be created and connected. Marco removed lizz@ from the talent-mgmt@ routing map (SOP 2026-12-07).",
       "Sylvia": "sylvia@ is not connected yet (Talent Select, own account)."
     }
   },

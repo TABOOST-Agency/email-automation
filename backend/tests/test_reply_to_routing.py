@@ -70,7 +70,6 @@ def test_live_groups_are_present():
 
 @pytest.mark.parametrize("talent_key,expected", [
     # talent-mgmt — previously resolved to None because the token is the shared inbox
-    ("Lizz", "talent-mgmt@taboost.me"),
     ("Alana", "talent-mgmt@taboost.me"),
     ("Stephanie", "talent-mgmt@taboost.me"),
     ("Jocelyn", "talent-mgmt@taboost.me"),
