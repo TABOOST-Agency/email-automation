@@ -147,10 +147,19 @@ def check_pipeline_stall(db: Session) -> dict:
         # talent's dashboard. That is exactly how the 2026-09-14 thread-continuity
         # gap ran for weeks unnoticed — every other metric here stayed green the
         # whole time. This is the check that would have caught it in a day.
-        unrouted_last_24h = (
-            db.query(ProcessedEmail)
+        # Mail to a talent switched off on purpose (Colin's list 2026-12-07:
+        # hana@, grayson@, lizz@, bkuhl@...) lands UNROUTED by design and stays
+        # in the review queue, but it is not a routing regression.
+        from backend.services.inbox_setup import needs_connect, off_keys
+        switched_off_locals = off_keys() | {n["talent_key"].lower() for n in needs_connect()}
+        unrouted_to = (
+            db.query(ProcessedEmail.to_address)
             .filter(ProcessedEmail.processed_at >= day_ago, ProcessedEmail.talent_key == "UNROUTED")
-            .count()
+            .all()
+        )
+        unrouted_last_24h = sum(
+            1 for (to,) in unrouted_to
+            if (to or "").lower().strip().split("@")[0] not in switched_off_locals
         )
         # retry_pending rows the poller will never re-claim (due > 15 min ago, or out
         # of retries). The claim_reaper sweep should clear these every 5 minutes; a

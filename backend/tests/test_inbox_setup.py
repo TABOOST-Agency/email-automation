@@ -155,3 +155,21 @@ def test_switched_off_talent_does_not_trip_paused_alarm(db_session):
     keys = {p["talent_key"] for p in result.get("paused_talents", [])}
     assert "Anastasiya" not in keys
     assert "Alana" in keys
+
+
+def test_mail_to_switched_off_talent_is_not_a_routing_regression(db_session):
+    """hana@/lizz@ mail lands UNROUTED by design (Colin's list); only unknown
+    addresses count toward the routing-regression alarm."""
+    from backend.models.db import EmailStatus, ProcessedEmail
+    from backend.services import stall_alarm
+
+    for i, to in enumerate(["hana@taboost.me", "Lizz@taboost.me", "grayson@taboost.me",
+                            "bkuhl@taboost.me", "talent-mgmt@taboost.me", None]):
+        db_session.add(ProcessedEmail(
+            talent_key="UNROUTED", gmail_message_id=f"unr-{i}", thread_id=f"t-{i}",
+            sender="b@x.com", subject="s", score=0, status=EmailStatus.flagged,
+            to_address=to, processed_at=datetime.utcnow(),
+        ))
+    db_session.commit()
+    result = stall_alarm.check_pipeline_stall(db_session)
+    assert result["unrouted_last_24h"] == 2
