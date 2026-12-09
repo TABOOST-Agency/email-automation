@@ -88,11 +88,21 @@ class Settings(BaseSettings):
         default, and a runtime pause/unpause stored in the DB (app_state, see
         services/runtime_state.py) overrides it. Every reader of ``.paused`` goes
         through here, so they all see the DB value.
+
+        Anyone on ``inbox_setup.off`` in config/settings.json is always paused, whatever
+        the SOP or the DB says (2026-12-09: signed talents' two-week no-automation test).
+        Take a name off that list to switch the talent back on.
         """
+        from dataclasses import replace
         from backend.services.sop_parser import parse_sop_md
         from backend.services.reply import _load_sop_md
         from backend.services.runtime_state import apply_pause_overrides
-        return apply_pause_overrides(parse_sop_md(_load_sop_md()))
+        profiles = apply_pause_overrides(parse_sop_md(_load_sop_md()))
+        off = {str(k).lower().strip() for k in (self.app_config.get("inbox_setup") or {}).get("off") or []}
+        return {
+            k: replace(p, paused=True) if str(k).lower() in off and not p.paused else p
+            for k, p in profiles.items()
+        }
 
     @property
     def talent_list(self) -> "list[dict]":

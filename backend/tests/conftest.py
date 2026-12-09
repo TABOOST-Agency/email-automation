@@ -76,6 +76,24 @@ def _patch_sop_md_path(tmp_path):
     reply.clear_sop_cache()
 
 
+@pytest.fixture(autouse=True)
+def _fixture_talents_not_on_off_list(monkeypatch):
+    """The real off list names a real "Sylvia" (no SOP profile). The test-only Sylvia
+    and KatrinaD in tests/fixtures must stay active, so drop them from the off list."""
+    from backend.core.config import Settings
+
+    original = Settings.app_config.fget
+
+    def app_config(self):
+        cfg = original(self)
+        setup = cfg.get("inbox_setup") or {}
+        if setup.get("off"):
+            setup["off"] = [k for k in setup["off"] if str(k).lower() not in {"sylvia", "katrinad"}]
+        return cfg
+
+    monkeypatch.setattr(Settings, "app_config", property(app_config))
+
+
 # ── SQLite in-memory DB fixture ───────────────────────────────────────────────
 
 @pytest.fixture(scope="function")

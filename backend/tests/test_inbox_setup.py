@@ -176,3 +176,29 @@ def test_mail_to_switched_off_talent_is_not_a_routing_regression(db_session):
     db_session.commit()
     result = stall_alarm.check_pipeline_stall(db_session)
     assert result["unrouted_last_24h"] == 2
+
+
+def test_off_list_forces_pause_even_with_an_older_sop(monkeypatch):
+    """2026-12-09: production still runs SOP v28 (signed talents Paused: no). The
+    settings.json off list alone must switch them off; roster talents stay on."""
+    import subprocess
+    from pathlib import Path
+    from backend.core.config import get_settings
+    from backend.services import reply
+
+    root = Path(__file__).resolve().parents[2]
+    try:
+        old_sop = subprocess.check_output(
+            ["git", "show", "67adfe2:sheets/sop.md"], cwd=root, text=True, stderr=subprocess.DEVNULL
+        )
+    except Exception:
+        import pytest
+        pytest.skip("git history not available")
+    monkeypatch.setattr(reply, "_load_sop_md", lambda: old_sop)
+    get_settings.cache_clear()
+    profiles = {k.lower(): p for k, p in get_settings().talent_profiles.items()}
+    for name in sorted(SIGNED | {"Hana", "Grayson"}):
+        assert profiles[name.lower()].paused, name
+    for name in ROSTER:
+        if name.lower() in profiles:
+            assert not profiles[name.lower()].paused, name
