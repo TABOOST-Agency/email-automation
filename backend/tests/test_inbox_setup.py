@@ -105,7 +105,7 @@ def test_bkuhl_and_lizz_are_off_talent_mgmt():
 
 
 SIGNED = {"Alana", "Stephanie", "Wesley", "Lindsay", "Jocelyn", "Angela", "Jenn", "Allee"}  # off for the 2026-12-08 two-week test
-ROSTER = {"Katrina", "Trin", "Colleen", "Sam"}
+ROSTER = {"Katrina", "Trin", "Colleen", "Sam", "Anastasiya", "Mahogany", "Audur", "Kylika"}  # last 4 back on 2026-12-09
 
 
 def test_colins_on_off_list_2026_12_07():
@@ -120,7 +120,7 @@ def test_colins_on_off_list_2026_12_07():
     groups = cfg["reply_to_routing"]["groups"]
     assert {cfg["single_inbox"]["alias_map"][a] for a in groups["partnerships@taboost.me"]} == ROSTER
     profiles = s.talent_profiles
-    for key in {"Brittanie", "Skyler", "Hana", "Grayson", "Audur", "Kylika", "Mahogany", "Anastasiya"} | SIGNED:
+    for key in {"Brittanie", "Skyler", "Hana", "Grayson"} | SIGNED:
         assert profiles[key].paused, key
     for key in ROSTER:
         assert not profiles[key].paused, key
@@ -199,6 +199,18 @@ def test_off_list_forces_pause_even_with_an_older_sop(monkeypatch):
     profiles = {k.lower(): p for k, p in get_settings().talent_profiles.items()}
     for name in sorted(SIGNED | {"Hana", "Grayson"}):
         assert profiles[name.lower()].paused, name
-    for name in ROSTER:
-        if name.lower() in profiles:
-            assert not profiles[name.lower()].paused, name
+    for name in ROSTER:  # Anastasiya, Mahogany, Audur, Kylika say Paused: yes in v28 but are routed
+        assert not profiles[name.lower()].paused, name
+
+
+def test_dashboard_pause_still_wins_over_roster_routing(monkeypatch):
+    """A DB pause (dashboard / guardian) on a roster talent must not be undone by the
+    alias_map rule."""
+    from backend.core.config import get_settings
+    from backend.services import runtime_state
+
+    monkeypatch.setattr(runtime_state, "talent_pause_overrides", lambda: {"anastasiya": True})
+    get_settings.cache_clear()
+    profiles = {k.lower(): p for k, p in get_settings().talent_profiles.items()}
+    assert profiles["anastasiya"].paused
+    assert not profiles["mahogany"].paused

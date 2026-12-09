@@ -92,17 +92,33 @@ class Settings(BaseSettings):
         Anyone on ``inbox_setup.off`` in config/settings.json is always paused, whatever
         the SOP or the DB says (2026-12-09: signed talents' two-week no-automation test).
         Take a name off that list to switch the talent back on.
+
+        A talent routed through ``single_inbox.alias_map`` and NOT on the off list is on
+        (roster reply), even if the SOP says Paused: yes — unless a DB pause (dashboard /
+        guardian) exists for them, which still wins (2026-12-09: Anastasiya, Mahogany,
+        Audur, Kylika back on the roster email while production runs SOP v28).
         """
         from dataclasses import replace
         from backend.services.sop_parser import parse_sop_md
         from backend.services.reply import _load_sop_md
-        from backend.services.runtime_state import apply_pause_overrides
+        from backend.services.runtime_state import apply_pause_overrides, talent_pause_overrides
         profiles = apply_pause_overrides(parse_sop_md(_load_sop_md()))
-        off = {str(k).lower().strip() for k in (self.app_config.get("inbox_setup") or {}).get("off") or []}
-        return {
-            k: replace(p, paused=True) if str(k).lower() in off and not p.paused else p
-            for k, p in profiles.items()
-        }
+        cfg = self.app_config
+        off = {str(k).lower().strip() for k in (cfg.get("inbox_setup") or {}).get("off") or []}
+        routed = {
+            str(v).lower().strip()
+            for v in ((cfg.get("single_inbox") or {}).get("alias_map") or {}).values()
+        } - off
+        db_set = set(talent_pause_overrides())
+        out = {}
+        for k, p in profiles.items():
+            key = str(k).lower()
+            if key in off and not p.paused:
+                p = replace(p, paused=True)
+            elif key in routed and p.paused and key not in db_set:
+                p = replace(p, paused=False)
+            out[k] = p
+        return out
 
     @property
     def talent_list(self) -> "list[dict]":

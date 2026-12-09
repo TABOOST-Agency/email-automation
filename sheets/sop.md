@@ -10,7 +10,7 @@ OFF NOW — no automation; own inbox to be created and connected later:
 - Brittany Kuhl / bkuhl@taboost.me
 
 OFF — no automation (Colin, 2026-12-07):
-- Hana, Grayson, Audur, Kylika, Mahogany, Anastasiya, Skyler
+- Hana, Grayson, Skyler
 
 SIGNED TALENTS OFF — no automation for a two-week test from 2026-12-08, agreed with the admins. Their mail to
 talent-mgmt@taboost.me is left for a person (review queue, Human Admin Required). To switch back on: re-add their
@@ -23,6 +23,10 @@ get the talent's Approved Response below (the "view our full TABOOST Creator Ros
 - Trinity / trinity@taboost.me
 - Colleen / colleen@taboost.me
 - Sam Jones / samjones@taboost.me
+- Anastasiya / anastasiya@taboost.me (back on 2026-12-09: off-boarded creators get the roster email)
+- Mahogany / mahogany@taboost.me (back on 2026-12-09)
+- Audur / audur@taboost.me (back on 2026-12-09)
+- Kylika / kylika@taboost.me (back on 2026-12-09)
 
 Roster Submissions — partnerships@taboost.me (alias of talent-mgmt@), sent by the online form or roster.
 
@@ -345,6 +349,10 @@ Use Reply-To: partnerships@taboost.me for the following talent inboxes:
 - Colleen / colleen@taboost.me
 - Trinity / trinity@taboost.me
 - Sam Jones / samjones@taboost.me
+- Anastasiya / anastasiya@taboost.me
+- Mahogany / mahogany@taboost.me
+- Audur / audur@taboost.me
+- Kylika / kylika@taboost.me
 
 If a talent or inbox is not listed here, leave Reply-To blank/default.
 
@@ -376,7 +384,7 @@ Manager: Cara Best <cara@taboost.me>
 Gmail: Gmail - Anastasiya
 Min Rate: $750 per video
 Auto Send: yes
-Paused: yes
+Paused: no
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -506,7 +514,7 @@ Manager: Nicole Park <nicole@taboost.me>
 Gmail: Gmail - Kylika
 Min Rate: $750 per video
 Auto Send: yes
-Paused: yes
+Paused: no
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -526,7 +534,7 @@ Manager: Nicole Park <nicole@taboost.me>
 Gmail: Gmail - Audur
 Min Rate: $800 per video
 Auto Send: yes
-Paused: yes
+Paused: no
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -721,7 +729,7 @@ Manager: Cara Best <cara@taboost.me>
 Gmail: Gmail - Mahogany
 Min Rate: $1000 per video
 Auto Send: yes
-Paused: yes
+Paused: no
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:

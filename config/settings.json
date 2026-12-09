@@ -127,8 +127,12 @@
         "wesley@taboost.me"
       ],
       "partnerships@taboost.me": [
+        "anastasiya@taboost.me",
+        "audur@taboost.me",
         "colleen@taboost.me",
         "katrina@taboost.me",
+        "kylika@taboost.me",
+        "mahogany@taboost.me",
         "samjones@taboost.me",
         "trinity@taboost.me"
       ]
@@ -139,15 +143,19 @@
     "inbox_email": "talent-mgmt@taboost.me",
     "_alias_map_comment": "alias email → talent_key. Each value MUST match a 'Key:' in sheets/sop.md exactly; main.py warns at startup if one does not.",
     "alias_map": {
+      "anastasiya@taboost.me": "Anastasiya",
+      "audur@taboost.me": "Audur",
       "colleen@taboost.me": "Colleen",
       "katrina@taboost.me": "Katrina",
+      "kylika@taboost.me": "Kylika",
+      "mahogany@taboost.me": "Mahogany",
       "samjones@taboost.me": "Sam",
       "trinity@taboost.me": "Trin"
     }
   },
   "inbox_setup": {
     "_comment": "Colin's Inbox Setup doc, 2026-12-07. Overrides the SOP until Marco's new SOP arrives (cross-check then). Read by backend/services/inbox_setup.py.",
-    "_groups": "Colin's list 2026-12-07. NEVER ON: Sylvia, Brittanie. OFF NOW (own inbox later): Lizz, BKuhl. OFF (Colin 2026-12-07): Hana, Grayson, Audur, Kylika, Mahogany, Anastasiya, Skyler. SIGNED TALENTS OFF for a two-week no-automation test from 2026-12-08, agreed with the admins (were on auto via talent-mgmt@ alias): Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee. ROSTER REPLY (talent-mgmt@ by alias, Reply-To partnerships@): Katrina, Trinity, Colleen, Sam. Roster Submissions: partnerships@ (alias of talent-mgmt@).",
+    "_groups": "Colin's list 2026-12-07. NEVER ON: Sylvia, Brittanie. OFF NOW (own inbox later): Lizz, BKuhl. OFF (Colin 2026-12-07): Hana, Grayson, Skyler. SIGNED TALENTS OFF for a two-week no-automation test from 2026-12-08, agreed with the admins (were on auto via talent-mgmt@ alias): Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee. ROSTER REPLY (talent-mgmt@ by alias, Reply-To partnerships@): Katrina, Trinity, Colleen, Sam, plus Anastasiya, Mahogany, Audur, Kylika (back on 2026-12-09, Colin: off-boarded creators get the roster email). Roster Submissions: partnerships@ (alias of talent-mgmt@).",
     "retired": [
       "Audur",
       "Colleen",
@@ -159,17 +167,13 @@
     "off": [
       "Alana",
       "Allee",
-      "Anastasiya",
       "Angela",
-      "Audur",
       "Brittanie",
       "Grayson",
       "Hana",
       "Jenn",
       "Jocelyn",
-      "Kylika",
       "Lindsay",
-      "Mahogany",
       "Skyler",
       "Stephanie",
       "Sylvia",
