@@ -104,25 +104,27 @@ def test_bkuhl_and_lizz_are_off_talent_mgmt():
         assert reply_to_for_talent(key, token_row=Token()) is None
 
 
-ON_AUTO = {"Alana", "Stephanie", "Wesley", "Lindsay", "Jocelyn", "Angela", "Jenn", "Allee"}
+SIGNED = {"Alana", "Stephanie", "Wesley", "Lindsay", "Jocelyn", "Angela", "Jenn", "Allee"}  # off for the 2026-12-08 two-week test
 ROSTER = {"Katrina", "Trin", "Colleen", "Sam"}
 
 
 def test_colins_on_off_list_2026_12_07():
-    """Colin's list 2026-12-07: only STILL ON AUTO + ROSTER REPLY are routed; everyone else is off."""
+    """Colin's list 2026-12-07, plus 2026-12-08: the signed talents are off for a two-week
+    no-automation test. Only ROSTER REPLY is routed; everyone else is off."""
     from backend.core.config import get_settings
+    from backend.services.inbox_setup import off_keys
 
     s = get_settings()
     cfg = s.app_config
-    assert set(cfg["single_inbox"]["alias_map"].values()) == ON_AUTO | ROSTER
+    assert set(cfg["single_inbox"]["alias_map"].values()) == ROSTER
     groups = cfg["reply_to_routing"]["groups"]
-    assert {cfg["single_inbox"]["alias_map"][a] for a in groups["talent-mgmt@taboost.me"]} == ON_AUTO
     assert {cfg["single_inbox"]["alias_map"][a] for a in groups["partnerships@taboost.me"]} == ROSTER
     profiles = s.talent_profiles
-    for key in ("Brittanie", "Skyler", "Hana", "Grayson", "Audur", "Kylika", "Mahogany", "Anastasiya"):
+    for key in {"Brittanie", "Skyler", "Hana", "Grayson", "Audur", "Kylika", "Mahogany", "Anastasiya"} | SIGNED:
         assert profiles[key].paused, key
-    for key in ON_AUTO | ROSTER:
+    for key in ROSTER:
         assert not profiles[key].paused, key
+    assert {k.lower() for k in SIGNED} <= off_keys()
 
 
 def test_paused_own_inbox_is_not_polled():
@@ -130,31 +132,32 @@ def test_paused_own_inbox_is_not_polled():
     from backend.core.config import get_settings
     keys = poller._talent_profile_map(get_settings())
     assert "brittanie" not in keys and "skyler" not in keys
-    assert {k.lower() for k in ON_AUTO | ROSTER} <= set(keys)
+    assert not {k.lower() for k in SIGNED} & set(keys)
+    assert {k.lower() for k in ROSTER} <= set(keys)
 
 
 def test_switched_off_talent_does_not_trip_paused_alarm(db_session):
     """Anastasiya has an old guardian pause timestamp; now she is off on purpose (Paused: yes).
-    That must not stall the pipeline. A paused talent NOT on the off list still alarms."""
+    That must not stall the pipeline. A paused talent NOT on the off list still alarms (Katrina stands in for one)."""
     from datetime import timedelta
     from unittest.mock import patch
     from backend.core.config import get_settings
     from backend.services import stall_alarm
 
     old = (datetime.utcnow() - timedelta(days=100)).isoformat()
-    states = {"guardian_pause_sent_at_Anastasiya": old, "guardian_pause_sent_at_Alana": old}
+    states = {"guardian_pause_sent_at_Anastasiya": old, "guardian_pause_sent_at_Katrina": old}
     profiles = dict(get_settings().talent_profiles)
-    profiles["Alana"] = profiles["Alana"].model_copy(update={"paused": True}) if hasattr(profiles["Alana"], "model_copy") else profiles["Alana"]
-    if not profiles["Alana"].paused:
+    profiles["Katrina"] = profiles["Katrina"].model_copy(update={"paused": True}) if hasattr(profiles["Katrina"], "model_copy") else profiles["Katrina"]
+    if not profiles["Katrina"].paused:
         import dataclasses
-        profiles["Alana"] = dataclasses.replace(profiles["Alana"], paused=True)
+        profiles["Katrina"] = dataclasses.replace(profiles["Katrina"], paused=True)
     settings = get_settings()
     with patch("backend.services.guardian._get_state", side_effect=lambda db, k: states.get(k)), \
          patch.object(type(settings), "talent_profiles", new=profiles, create=True):
         result = stall_alarm.check_pipeline_stall(db_session)
     keys = {p["talent_key"] for p in result.get("paused_talents", [])}
     assert "Anastasiya" not in keys
-    assert "Alana" in keys
+    assert "Katrina" in keys
 
 
 def test_mail_to_switched_off_talent_is_not_a_routing_regression(db_session):

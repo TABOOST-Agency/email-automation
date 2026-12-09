@@ -135,27 +135,19 @@
     }
   },
   "single_inbox": {
-    "_comment": "Colin's list 2026-12-07 (see inbox_setup). These aliases route to talent-mgmt@taboost.me: STILL ON AUTO (Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee) and ROSTER REPLY (Katrina, Trinity, Colleen, Sam). The talent is identified from the original recipient header (Delivered-To / X-Original-To / Envelope-To / To), NOT from which Gmail account received the email.",
+    "_comment": "Colin's list 2026-12-07 (see inbox_setup). These aliases route to talent-mgmt@taboost.me: ROSTER REPLY (Katrina, Trinity, Colleen, Sam). The signed talents (Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee) are OFF for a two-week no-automation test from 2026-12-08 (agreed with the admins); re-add their aliases to switch them back on. The talent is identified from the original recipient header (Delivered-To / X-Original-To / Envelope-To / To), NOT from which Gmail account received the email.",
     "inbox_email": "talent-mgmt@taboost.me",
     "_alias_map_comment": "alias email → talent_key. Each value MUST match a 'Key:' in sheets/sop.md exactly; main.py warns at startup if one does not.",
     "alias_map": {
-      "alana@taboost.me": "Alana",
-      "allee@taboost.me": "Allee",
-      "angela@taboost.me": "Angela",
       "colleen@taboost.me": "Colleen",
-      "jenn@taboost.me": "Jenn",
-      "jocelyn@taboost.me": "Jocelyn",
       "katrina@taboost.me": "Katrina",
-      "lindsay@taboost.me": "Lindsay",
       "samjones@taboost.me": "Sam",
-      "stephanie@taboost.me": "Stephanie",
-      "trinity@taboost.me": "Trin",
-      "wesley@taboost.me": "Wesley"
+      "trinity@taboost.me": "Trin"
     }
   },
   "inbox_setup": {
     "_comment": "Colin's Inbox Setup doc, 2026-12-07. Overrides the SOP until Marco's new SOP arrives (cross-check then). Read by backend/services/inbox_setup.py.",
-    "_groups": "Colin's list 2026-12-07. NEVER ON: Sylvia, Brittanie. OFF NOW (own inbox later): Lizz, BKuhl. OFF (Colin 2026-12-07): Hana, Grayson, Audur, Kylika, Mahogany, Anastasiya, Skyler. STILL ON AUTO (talent-mgmt@ by alias): Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee. ROSTER REPLY (talent-mgmt@ by alias, Reply-To partnerships@): Katrina, Trinity, Colleen, Sam. Roster Submissions: partnerships@ (alias of talent-mgmt@).",
+    "_groups": "Colin's list 2026-12-07. NEVER ON: Sylvia, Brittanie. OFF NOW (own inbox later): Lizz, BKuhl. OFF (Colin 2026-12-07): Hana, Grayson, Audur, Kylika, Mahogany, Anastasiya, Skyler. SIGNED TALENTS OFF for a two-week no-automation test from 2026-12-08, agreed with the admins (were on auto via talent-mgmt@ alias): Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee. ROSTER REPLY (talent-mgmt@ by alias, Reply-To partnerships@): Katrina, Trinity, Colleen, Sam. Roster Submissions: partnerships@ (alias of talent-mgmt@).",
     "retired": [
       "Audur",
       "Colleen",
@@ -165,15 +157,23 @@
       "Trin"
     ],
     "off": [
+      "Alana",
+      "Allee",
       "Anastasiya",
+      "Angela",
       "Audur",
       "Brittanie",
       "Grayson",
       "Hana",
+      "Jenn",
+      "Jocelyn",
       "Kylika",
+      "Lindsay",
       "Mahogany",
       "Skyler",
-      "Sylvia"
+      "Stephanie",
+      "Sylvia",
+      "Wesley"
     ],
     "needs_connect": {
       "Lizz": "lizz@ account still to be created and connected. Marco removed lizz@ from the talent-mgmt@ routing map (SOP 2026-12-07).",

@@ -12,7 +12,9 @@ OFF NOW — no automation; own inbox to be created and connected later:
 OFF — no automation (Colin, 2026-12-07):
 - Hana, Grayson, Audur, Kylika, Mahogany, Anastasiya, Skyler
 
-STILL ON AUTO — Inbox Handling: Forwarding. Aliases route to talent-mgmt@taboost.me and get the talent's normal Approved Response.
+SIGNED TALENTS OFF — no automation for a two-week test from 2026-12-08, agreed with the admins. Their mail to
+talent-mgmt@taboost.me is left for a person (review queue, Human Admin Required). To switch back on: re-add their
+aliases and set Paused: no.
 - Alana, Stephanie, Wesley, Lindsay, Jocelyn, Angela, Jenn, Allee
 
 ROSTER REPLY — old addresses route to talent-mgmt@taboost.me with Reply-To: partnerships@taboost.me and
@@ -396,7 +398,7 @@ Manager: Chenni Li <chenni@taboost.me>
 Gmail: Gmail - Wesley
 Min Rate: $750 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -440,7 +442,7 @@ Manager: Chenni Li <chenni@taboost.me>
 Gmail: Gmail - Jenn
 Min Rate: $500 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -461,7 +463,7 @@ Manager: Chenni Li <chenni@taboost.me>
 Gmail: Gmail - Angela
 Min Rate: $750 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -544,7 +546,7 @@ Manager: N/A
 Gmail: Gmail - Lindsay
 Min Rate: $750 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -587,7 +589,7 @@ Manager: Nicole Park <nicole@taboost.me>
 Gmail: Gmail - Stephanie
 Min Rate: $500 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -610,7 +612,7 @@ Manager: Cara Best <cara@taboost.me>
 Gmail: Gmail - Jocelyn
 Min Rate: $800 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -674,7 +676,7 @@ Manager: Chenni Li <chenni@taboost.me>
 Gmail: Gmail - Allee
 Min Rate: $500 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:
@@ -697,7 +699,7 @@ Manager: Nicole Park <nicole@taboost.me>
 Gmail: Gmail - Alana
 Min Rate: $500 per video
 Auto Send: yes
-Paused: no
+Paused: yes
 
 Scenario A: Initial Inbound (Default Response)
 Approved Response:

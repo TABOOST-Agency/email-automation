@@ -54,11 +54,11 @@ def test_assign_moves_the_email_off_the_unrouted_bucket(client, db_session):
     ))
     db_session.commit()
 
-    resp = client.post("/api/dashboard/admin/unrouted/m1/assign?talent_key=Allee")
+    resp = client.post("/api/dashboard/admin/unrouted/m1/assign?talent_key=Katrina")
     assert resp.status_code == 200, resp.text
 
     row = db_session.query(ProcessedEmail).filter_by(gmail_message_id="m1").one()
-    assert row.talent_key == "Allee"
+    assert row.talent_key == "Katrina"
 
 
 def test_assigning_the_root_unlocks_the_whole_thread_for_the_poller_fallback(client, db_session):
@@ -70,14 +70,14 @@ def test_assigning_the_root_unlocks_the_whole_thread_for_the_poller_fallback(cli
     ))
     db_session.commit()
 
-    client.post("/api/dashboard/admin/unrouted/m1/assign?talent_key=Allee")
+    client.post("/api/dashboard/admin/unrouted/m1/assign?talent_key=Katrina")
 
     prior = (
         db_session.query(ProcessedEmail.talent_key)
         .filter(ProcessedEmail.thread_id == "t1", ProcessedEmail.talent_key != "UNROUTED")
         .first()
     )
-    assert prior is not None and prior[0] == "Allee"
+    assert prior is not None and prior[0] == "Katrina"
 
 
 def test_assign_rejects_an_inactive_or_unknown_talent(client, db_session):
@@ -94,10 +94,10 @@ def test_assign_rejects_an_inactive_or_unknown_talent(client, db_session):
 
 def test_assign_404s_on_an_already_resolved_email(client, db_session):
     db_session.add(ProcessedEmail(
-        talent_key="Allee", gmail_message_id="m3", thread_id="t3", score=3,
+        talent_key="Katrina", gmail_message_id="m3", thread_id="t3", score=3,
         status="sent", processed_at=datetime.utcnow(),
     ))
     db_session.commit()
 
-    resp = client.post("/api/dashboard/admin/unrouted/m3/assign?talent_key=Allee")
+    resp = client.post("/api/dashboard/admin/unrouted/m3/assign?talent_key=Katrina")
     assert resp.status_code == 404

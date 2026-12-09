@@ -69,11 +69,13 @@ def test_live_groups_are_present():
 
 
 @pytest.mark.parametrize("talent_key,expected", [
-    # talent-mgmt — previously resolved to None because the token is the shared inbox
-    ("Alana", "talent-mgmt@taboost.me"),
-    ("Stephanie", "talent-mgmt@taboost.me"),
-    ("Jocelyn", "talent-mgmt@taboost.me"),
-    ("Wesley", "talent-mgmt@taboost.me"),
+    # Mail polled through the shared talent-mgmt@ token resolves by the talent's alias.
+    # (The signed talents on talent-mgmt@ are off for the 2026-12-08 two-week test, so the
+    # roster-reply talents carry this check; put Alana etc. back when they are switched on.)
+    ("Katrina", "partnerships@taboost.me"),
+    ("Trin", "partnerships@taboost.me"),
+    ("Colleen", "partnerships@taboost.me"),
+    ("Sam", "partnerships@taboost.me"),
 ])
 def test_shared_inbox_talents_resolve_by_alias(talent_key, expected):
     class Token:  # the shared mailbox — in no Part 3 group itself
@@ -82,24 +84,19 @@ def test_shared_inbox_talents_resolve_by_alias(talent_key, expected):
 
 
 def test_talent_key_is_case_insensitive():
-    assert reply_to_for_talent("alana") == "talent-mgmt@taboost.me"
-    assert reply_to_for_talent("ALANA") == "talent-mgmt@taboost.me"
-
-
-@pytest.mark.parametrize("talent_key", ["Angela", "Jenn", "Allee"])
-def test_talent_access_gets_talent_mgmt_reply_to(talent_key):
-    """Marco's SOP 2026-12-07: Talent Access is in the talent-mgmt@ routing map."""
     class Token:
         email = "talent-mgmt@taboost.me"
-    assert reply_to_for_talent(talent_key, token_row=Token()) == "talent-mgmt@taboost.me"
+    assert reply_to_for_talent("katrina", token_row=Token()) == "partnerships@taboost.me"
+    assert reply_to_for_talent("KATRINA", token_row=Token()) == "partnerships@taboost.me"
 
 
-def test_lindsay_routes_to_talent_mgmt():
-    """New in V-16d. Her mail arrives at the shared inbox via her alias, so the
-    Reply-To has to follow the talent, not the receiving mailbox."""
+@pytest.mark.parametrize("talent_key", ["Alana", "Stephanie", "Wesley", "Lindsay", "Jocelyn", "Angela", "Jenn", "Allee"])
+def test_signed_talents_off_get_no_reply_to(talent_key):
+    """Two-week no-automation test from 2026-12-08: the signed talents' aliases are out of
+    the routing map, so nothing is drafted for them and no Reply-To resolves."""
     class Token:
         email = "talent-mgmt@taboost.me"
-    assert reply_to_for_talent("Lindsay", token_row=Token()) == "talent-mgmt@taboost.me"
+    assert reply_to_for_talent(talent_key, token_row=Token()) is None
 
 
 def test_partnerships_talents_still_resolve_from_their_own_token():
