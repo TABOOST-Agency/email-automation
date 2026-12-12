@@ -112,7 +112,9 @@ def check_pipeline_stall(db: Session) -> dict:
     hour_ago = now - timedelta(minutes=60)
 
     day_ago = now - timedelta(hours=24)
-    unrouted_warn = int(cfg.get("unrouted_warn_per_24h", 15))
+    # null in settings.json = routing alarm off (Colin 2026-12-12); the count still shows in /health.
+    _uw = cfg.get("unrouted_warn_per_24h", 15)
+    unrouted_warn = None if _uw is None else int(_uw)
 
     try:
         processed_in_window = (
@@ -299,7 +301,7 @@ def check_pipeline_stall(db: Session) -> dict:
             "dead, or the sweep is failing). Those brand emails are neither triaged nor "
             "flagged for a human."
         )
-    elif unrouted_last_24h > unrouted_warn:
+    elif unrouted_warn is not None and unrouted_last_24h > unrouted_warn:
         reason = (
             f"ROUTING REGRESSION — {unrouted_last_24h} emails landed UNROUTED in the last "
             f"24h (warn at {unrouted_warn}). The pipeline looks healthy on every other metric, "

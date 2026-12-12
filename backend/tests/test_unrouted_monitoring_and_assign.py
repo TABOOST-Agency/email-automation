@@ -30,8 +30,17 @@ def test_unrouted_volume_is_reported_even_when_the_pipeline_looks_healthy(db_ses
     assert result["stalled"] is False  # under the default warn threshold
 
 
-def test_unrouted_spike_trips_the_alarm(db_session):
-    # Must exceed config/settings.json stall_alarm.unrouted_warn_per_24h (25).
+def test_unrouted_alarm_is_off_in_settings(db_session):
+    # Colin 2026-12-12: routing alarm off (unrouted_warn_per_24h: null). The count still reports.
+    _unrouted(db_session, 30)
+    result = check_pipeline_stall(db_session)
+    assert result["unrouted_last_24h"] == 30
+    assert result["stalled"] is False
+
+
+def test_unrouted_spike_trips_the_alarm_when_a_threshold_is_set(db_session, monkeypatch):
+    from backend.services import stall_alarm
+    monkeypatch.setattr(stall_alarm, "_cfg", lambda: {"unrouted_warn_per_24h": 25})
     _unrouted(db_session, 30)
     result = check_pipeline_stall(db_session)
     assert result["stalled"] is True
